@@ -28,7 +28,7 @@ Three incorrect codes and the challenge is destroyed. A later correct code will 
 the transaction is gone, not merely locked.
 
 <p align="center">
-  <img src="docs/screenshots/04-enrolment.png" width="330" alt="Enrolling a device's fingerprint">
+  <img src="docs/screenshots/04-enrolment.png" width="330" alt="Registering a device for biometric confirmation">
 </p>
 
 Enrolment, on the device itself — the private key is generated in that phone's secure hardware
@@ -120,7 +120,7 @@ WebAuthn and WebOTP both refuse to run on an insecure origin, and `localhost` is
 exemption. To reach the app from a phone, put it behind a tunnel with a **static** domain:
 
 ```bash
-ngrok http --domain=your-static-domain.ngrok-free.dev 8080
+ngrok http --url=your-static-domain.ngrok-free.dev 8080
 ```
 
 > **The domain must be fixed before anyone enrols a device.** It is the WebAuthn RP ID *and*
