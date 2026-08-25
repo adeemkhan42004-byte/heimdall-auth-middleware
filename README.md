@@ -31,9 +31,15 @@ the transaction is gone, not merely locked.
   <img src="docs/screenshots/04-enrolment.png" width="330" alt="Enrolling a device's fingerprint">
 </p>
 
-Enrolment, on the device itself. The private key is generated in that phone's secure hardware
-and never leaves it; only the public key is stored. The first device may be added freely —
-every one after it requires an assertion from a device already on file.
+Enrolment, on the device itself — the private key is generated in that phone's secure hardware
+and never leaves it, and only the public half is stored. The wording is deliberately neutral:
+WebAuthn reports only *that* the user was verified, never whether by a face, a finger or the
+device passcode, so the page does not claim one.
+
+The gate is visible here. The account already holds a device, so this one cannot be added
+without an assertion from the device already on file. Requiring a one-time code instead would
+have defeated the whole point — a thief who has the code would simply enrol their own finger
+and pass the gate that had just refused them.
 
 ### The anti-carding shield
 
