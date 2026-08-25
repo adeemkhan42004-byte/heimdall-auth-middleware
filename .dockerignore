@@ -1,0 +1,21 @@
+# Build output - the image builds its own, and copying a host-built target/
+# would ship whatever happened to be lying around instead of a clean build.
+target/
+
+# Secrets. These must never enter an image layer; the compose file supplies
+# them from the environment at run time instead.
+application-local.yml
+.env
+
+.git/
+.idea/
+.vscode/
+*.iml
+
+# Load-test artefacts: large, and irrelevant to running the service.
+loadtest/results.jtl
+loadtest/report/
+jmeter.log
+
+docs/
+*.md

@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# Copy this file to  application-local.yml  and fill in your own values.
+#
+#   application-local.yml is listed in .gitignore and is NEVER committed.
+#   This .example file is committed, and must never contain a real password.
+#
+# The app loads application-local.yml automatically if it exists.
+# ---------------------------------------------------------------------------
+
+spring:
+  mail:
+    # From Mailtrap: Email Testing -> Inboxes -> your inbox -> Integrations -> SMTP
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: PASTE_YOUR_MAILTRAP_USERNAME
+    password: PASTE_YOUR_MAILTRAP_PASSWORD
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+fam:
+  # Your ngrok STATIC domain, no https:// and no trailing slash.
+  # Example: your-name.ngrok-free.app
+  #
+  # This is pinned in two places and must not change once set:
+  #   - the origin-bound suffix of every OTP message (WebOTP, P4/P5)
+  #   - the WebAuthn RP ID (P10) - changing it kills every registered key
+  static-domain: PASTE_YOUR_NGROK_DOMAIN
+
+  # Sender address on OTP emails. Anything works for Mailtrap; it captures
+  # everything and delivers to nobody.
+  otp-from-address: no-reply@srmcem-fam.local
+
+  # Razorpay TEST mode keys, from dashboard.razorpay.com -> Account & Settings
+  # -> API Keys (with the Test/Live toggle set to Test).
+  # The key id starts rzp_test_ - never a live key.
+  # Credential for the read-only fraud feed. Any string of 16+ characters.
+  admin-api-key: PASTE_A_LONG_RANDOM_STRING
+
+  processor:
+    key-id: PASTE_YOUR_RAZORPAY_TEST_KEY_ID
+    secret-key: PASTE_YOUR_RAZORPAY_TEST_KEY_SECRET

@@ -1,0 +1,1260 @@
+2026-08-25 19:02:49,069 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-08-25 19:02:49,108 INFO o.a.j.JMeter: Loading user properties from: C:\Users\HP\tools\apache-jmeter-5.6.3\bin\user.properties
+2026-08-25 19:02:49,108 INFO o.a.j.JMeter: Loading system properties from: C:\Users\HP\tools\apache-jmeter-5.6.3\bin\system.properties
+2026-08-25 19:02:49,108 INFO o.a.j.JMeter: Setting JMeter property: threads=400
+2026-08-25 19:02:49,112 INFO o.a.j.JMeter: Setting JMeter property: rampup=10
+2026-08-25 19:02:49,112 INFO o.a.j.JMeter: Setting JMeter property: duration=45
+2026-08-25 19:02:49,125 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-08-25 19:02:49,125 INFO o.a.j.JMeter: Version 5.6.3
+2026-08-25 19:02:49,125 INFO o.a.j.JMeter: java.version=17.0.20
+2026-08-25 19:02:49,125 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-08-25 19:02:49,125 INFO o.a.j.JMeter: os.name=Windows 11
+2026-08-25 19:02:49,126 INFO o.a.j.JMeter: os.arch=amd64
+2026-08-25 19:02:49,126 INFO o.a.j.JMeter: os.version=10.0
+2026-08-25 19:02:49,126 INFO o.a.j.JMeter: file.encoding=Cp1252
+2026-08-25 19:02:49,127 INFO o.a.j.JMeter: java.awt.headless=true
+2026-08-25 19:02:49,127 INFO o.a.j.JMeter: Max memory     =3221225472
+2026-08-25 19:02:49,127 INFO o.a.j.JMeter: Available Processors =12
+2026-08-25 19:02:49,145 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-08-25 19:02:49,145 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-08-25 19:02:49,146 INFO o.a.j.JMeter: JMeterHome=C:\Users\HP\tools\apache-jmeter-5.6.3
+2026-08-25 19:02:49,146 INFO o.a.j.JMeter: user.dir  =C:\Users\HP\Desktop\claudecodefyp
+2026-08-25 19:02:49,147 INFO o.a.j.JMeter: PWD       =C:\Users\HP\Desktop\claudecodefyp
+2026-08-25 19:02:49,148 INFO o.a.j.JMeter: IP: 192.168.29.200 Name: LAPTOP-SP71GT62 FullName: host.docker.internal
+2026-08-25 19:02:49,187 INFO o.a.j.s.FileServer: Default base='C:\Users\HP\Desktop\claudecodefyp'
+2026-08-25 19:02:49,191 INFO o.a.j.s.FileServer: Set new base='C:\Users\HP\Desktop\claudecodefyp\.\loadtest'
+2026-08-25 19:02:49,667 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-08-25 19:02:49,771 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-08-25 19:02:49,783 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-08-25 19:02:49,795 INFO o.a.j.s.SaveService: Loading file: .\loadtest\ceiling.jmx
+2026-08-25 19:02:49,967 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-08-25 19:02:49,967 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-08-25 19:02:49,967 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-08-25 19:02:49,967 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-08-25 19:02:49,967 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-08-25 19:02:49,967 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-08-25 19:02:50,022 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-08-25 19:02:50,050 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-08-25 19:02:50,051 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-08-25 19:02:50,052 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-08-25 19:02:50,063 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-08-25 19:02:50,064 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-08-25 19:02:50,519 INFO o.a.j.JMeter: Running test (1787664770519)
+2026-08-25 19:02:50,541 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Customers
+2026-08-25 19:02:50,541 INFO o.a.j.e.StandardJMeterEngine: Starting 400 threads for group Customers.
+2026-08-25 19:02:50,541 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-08-25 19:02:50,541 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=400 ramp-up=10 delayedStart=false
+2026-08-25 19:02:50,552 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-1
+2026-08-25 19:02:50,571 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-2
+2026-08-25 19:02:50,596 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-3
+2026-08-25 19:02:50,620 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-4
+2026-08-25 19:02:50,644 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-5
+2026-08-25 19:02:50,668 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-6
+2026-08-25 19:02:50,694 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-7
+2026-08-25 19:02:50,719 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-8
+2026-08-25 19:02:50,743 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-9
+2026-08-25 19:02:50,768 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-10
+2026-08-25 19:02:50,793 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-11
+2026-08-25 19:02:50,818 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-12
+2026-08-25 19:02:50,837 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-08-25 19:02:50,838 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-08-25 19:02:50,843 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-13
+2026-08-25 19:02:50,871 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-14
+2026-08-25 19:02:50,895 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-15
+2026-08-25 19:02:50,920 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-16
+2026-08-25 19:02:50,944 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-17
+2026-08-25 19:02:50,970 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-18
+2026-08-25 19:02:50,993 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-19
+2026-08-25 19:02:51,020 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-20
+2026-08-25 19:02:51,043 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-21
+2026-08-25 19:02:51,068 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-22
+2026-08-25 19:02:51,095 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-23
+2026-08-25 19:02:51,121 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-24
+2026-08-25 19:02:51,144 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-25
+2026-08-25 19:02:51,168 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-26
+2026-08-25 19:02:51,192 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-27
+2026-08-25 19:02:51,217 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-28
+2026-08-25 19:02:51,242 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-29
+2026-08-25 19:02:51,268 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-30
+2026-08-25 19:02:51,293 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-31
+2026-08-25 19:02:51,318 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-32
+2026-08-25 19:02:51,342 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-33
+2026-08-25 19:02:51,370 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-34
+2026-08-25 19:02:51,393 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-35
+2026-08-25 19:02:51,418 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-36
+2026-08-25 19:02:51,444 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-37
+2026-08-25 19:02:51,468 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-38
+2026-08-25 19:02:51,492 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-39
+2026-08-25 19:02:51,518 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-40
+2026-08-25 19:02:51,542 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-41
+2026-08-25 19:02:51,569 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-42
+2026-08-25 19:02:51,593 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-43
+2026-08-25 19:02:51,618 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-44
+2026-08-25 19:02:51,642 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-45
+2026-08-25 19:02:51,668 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-46
+2026-08-25 19:02:51,694 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-47
+2026-08-25 19:02:51,716 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-48
+2026-08-25 19:02:51,743 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-49
+2026-08-25 19:02:51,769 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-50
+2026-08-25 19:02:51,792 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-51
+2026-08-25 19:02:51,817 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-52
+2026-08-25 19:02:51,842 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-53
+2026-08-25 19:02:51,867 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-54
+2026-08-25 19:02:51,892 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-55
+2026-08-25 19:02:51,917 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-56
+2026-08-25 19:02:51,942 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-57
+2026-08-25 19:02:51,967 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-58
+2026-08-25 19:02:51,993 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-59
+2026-08-25 19:02:52,017 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-60
+2026-08-25 19:02:52,042 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-61
+2026-08-25 19:02:52,068 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-62
+2026-08-25 19:02:52,095 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-63
+2026-08-25 19:02:52,118 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-64
+2026-08-25 19:02:52,143 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-65
+2026-08-25 19:02:52,169 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-66
+2026-08-25 19:02:52,197 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-67
+2026-08-25 19:02:52,220 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-68
+2026-08-25 19:02:52,245 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-69
+2026-08-25 19:02:52,267 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-70
+2026-08-25 19:02:52,292 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-71
+2026-08-25 19:02:52,318 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-72
+2026-08-25 19:02:52,343 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-73
+2026-08-25 19:02:52,368 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-74
+2026-08-25 19:02:52,401 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-75
+2026-08-25 19:02:52,419 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-76
+2026-08-25 19:02:52,443 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-77
+2026-08-25 19:02:52,468 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-78
+2026-08-25 19:02:52,493 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-79
+2026-08-25 19:02:52,518 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-80
+2026-08-25 19:02:52,543 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-81
+2026-08-25 19:02:52,570 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-82
+2026-08-25 19:02:52,592 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-83
+2026-08-25 19:02:52,629 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-84
+2026-08-25 19:02:52,645 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-85
+2026-08-25 19:02:52,671 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-86
+2026-08-25 19:02:52,697 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-87
+2026-08-25 19:02:52,701 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = LAPTOP-SP71GT62
+2026-08-25 19:02:52,721 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-88
+2026-08-25 19:02:52,727 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-08-25 19:02:52,731 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-08-25 19:02:52,732 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-08-25 19:02:52,732 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-08-25 19:02:52,732 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-08-25 19:02:52,745 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-89
+2026-08-25 19:02:52,769 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-90
+2026-08-25 19:02:52,806 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-91
+2026-08-25 19:02:52,820 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-92
+2026-08-25 19:02:52,847 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-93
+2026-08-25 19:02:52,868 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-94
+2026-08-25 19:02:52,894 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-95
+2026-08-25 19:02:52,918 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-96
+2026-08-25 19:02:52,942 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-97
+2026-08-25 19:02:52,974 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-98
+2026-08-25 19:02:53,002 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-99
+2026-08-25 19:02:53,019 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-100
+2026-08-25 19:02:53,044 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-101
+2026-08-25 19:02:53,071 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-102
+2026-08-25 19:02:53,096 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-103
+2026-08-25 19:02:53,120 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-104
+2026-08-25 19:02:53,147 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-105
+2026-08-25 19:02:53,168 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-106
+2026-08-25 19:02:53,192 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-107
+2026-08-25 19:02:53,218 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-108
+2026-08-25 19:02:53,242 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-109
+2026-08-25 19:02:53,272 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-110
+2026-08-25 19:02:53,310 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-111
+2026-08-25 19:02:53,356 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-112
+2026-08-25 19:02:53,356 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-113
+2026-08-25 19:02:53,376 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-114
+2026-08-25 19:02:53,393 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-115
+2026-08-25 19:02:53,416 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-116
+2026-08-25 19:02:53,442 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-117
+2026-08-25 19:02:53,469 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-118
+2026-08-25 19:02:53,498 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-119
+2026-08-25 19:02:53,517 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-120
+2026-08-25 19:02:53,548 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-121
+2026-08-25 19:02:53,571 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-122
+2026-08-25 19:02:53,671 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-123
+2026-08-25 19:02:53,672 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-125
+2026-08-25 19:02:53,672 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-124
+2026-08-25 19:02:53,712 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-127
+2026-08-25 19:02:53,740 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-128
+2026-08-25 19:02:53,767 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-129
+2026-08-25 19:02:53,774 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-126
+2026-08-25 19:02:53,792 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-130
+2026-08-25 19:02:53,812 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-131
+2026-08-25 19:02:53,840 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-132
+2026-08-25 19:02:53,849 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-133
+2026-08-25 19:02:53,890 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-134
+2026-08-25 19:02:54,015 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-139
+2026-08-25 19:02:54,037 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-140
+2026-08-25 19:02:54,045 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-141
+2026-08-25 19:02:54,055 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-135
+2026-08-25 19:02:54,058 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-136
+2026-08-25 19:02:54,058 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-137
+2026-08-25 19:02:54,058 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-138
+2026-08-25 19:02:54,087 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-142
+2026-08-25 19:02:54,113 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-143
+2026-08-25 19:02:54,138 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-144
+2026-08-25 19:02:54,168 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-145
+2026-08-25 19:02:54,192 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-146
+2026-08-25 19:02:54,207 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-147
+2026-08-25 19:02:54,219 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-148
+2026-08-25 19:02:54,306 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-149
+2026-08-25 19:02:54,307 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-151
+2026-08-25 19:02:54,310 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-150
+2026-08-25 19:02:54,336 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-152
+2026-08-25 19:02:54,364 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-153
+2026-08-25 19:02:54,382 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-154
+2026-08-25 19:02:54,410 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-155
+2026-08-25 19:02:54,431 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-156
+2026-08-25 19:02:54,459 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-157
+2026-08-25 19:02:54,482 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-158
+2026-08-25 19:02:54,572 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-159
+2026-08-25 19:02:54,593 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-163
+2026-08-25 19:02:54,618 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-164
+2026-08-25 19:02:54,656 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-160
+2026-08-25 19:02:54,656 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-161
+2026-08-25 19:02:54,658 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-165
+2026-08-25 19:02:54,668 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-166
+2026-08-25 19:02:54,682 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-162
+2026-08-25 19:02:54,692 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-167
+2026-08-25 19:02:54,728 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-168
+2026-08-25 19:02:54,745 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-169
+2026-08-25 19:02:54,786 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-170
+2026-08-25 19:02:54,809 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-171
+2026-08-25 19:02:54,902 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-175
+2026-08-25 19:02:54,930 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-176
+2026-08-25 19:02:54,938 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-174
+2026-08-25 19:02:54,938 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-173
+2026-08-25 19:02:54,939 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-172
+2026-08-25 19:02:54,944 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-177
+2026-08-25 19:02:54,969 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-178
+2026-08-25 19:02:54,997 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-179
+2026-08-25 19:02:55,025 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-180
+2026-08-25 19:02:55,050 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-181
+2026-08-25 19:02:55,069 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-182
+2026-08-25 19:02:55,110 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-183
+2026-08-25 19:02:55,176 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-185
+2026-08-25 19:02:55,175 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-186
+2026-08-25 19:02:55,188 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-184
+2026-08-25 19:02:55,203 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-187
+2026-08-25 19:02:55,231 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-188
+2026-08-25 19:02:55,248 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-189
+2026-08-25 19:02:55,274 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-190
+2026-08-25 19:02:55,304 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-191
+2026-08-25 19:02:55,319 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-192
+2026-08-25 19:02:55,356 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-193
+2026-08-25 19:02:55,369 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-194
+2026-08-25 19:02:55,410 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-195
+2026-08-25 19:02:55,422 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-196
+2026-08-25 19:02:55,493 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-199
+2026-08-25 19:02:55,518 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-200
+2026-08-25 19:02:55,543 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-201
+2026-08-25 19:02:55,556 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-197
+2026-08-25 19:02:55,558 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-198
+2026-08-25 19:02:55,573 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-202
+2026-08-25 19:02:55,593 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-203
+2026-08-25 19:02:55,626 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-204
+2026-08-25 19:02:55,647 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-205
+2026-08-25 19:02:55,668 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-206
+2026-08-25 19:02:55,698 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-207
+2026-08-25 19:02:55,742 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-209
+2026-08-25 19:02:55,740 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-208
+2026-08-25 19:02:55,773 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-210
+2026-08-25 19:02:55,792 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-211
+2026-08-25 19:02:55,820 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-212
+2026-08-25 19:02:55,846 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-213
+2026-08-25 19:02:55,867 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-214
+2026-08-25 19:02:55,892 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-215
+2026-08-25 19:02:55,919 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-216
+2026-08-25 19:02:55,945 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-217
+2026-08-25 19:02:55,968 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-218
+2026-08-25 19:02:56,002 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-219
+2026-08-25 19:02:56,018 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-220
+2026-08-25 19:02:56,094 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-223
+2026-08-25 19:02:56,123 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-224
+2026-08-25 19:02:56,143 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-225
+2026-08-25 19:02:56,169 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-226
+2026-08-25 19:02:56,196 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-227
+2026-08-25 19:02:56,220 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-228
+2026-08-25 19:02:56,152 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-221
+2026-08-25 19:02:56,248 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-229
+2026-08-25 19:02:56,268 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-230
+2026-08-25 19:02:56,225 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-222
+2026-08-25 19:02:56,322 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-232
+2026-08-25 19:02:56,322 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-231
+2026-08-25 19:02:56,397 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-235
+2026-08-25 19:02:56,419 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-236
+2026-08-25 19:02:56,424 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-233
+2026-08-25 19:02:56,424 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-234
+2026-08-25 19:02:56,448 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-237
+2026-08-25 19:02:56,470 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-238
+2026-08-25 19:02:56,514 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-239
+2026-08-25 19:02:56,521 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-240
+2026-08-25 19:02:56,542 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-241
+2026-08-25 19:02:56,569 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-242
+2026-08-25 19:02:56,594 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-243
+2026-08-25 19:02:56,642 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-244
+2026-08-25 19:02:56,642 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-245
+2026-08-25 19:02:56,697 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-247
+2026-08-25 19:02:56,722 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-248
+2026-08-25 19:02:56,741 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-246
+2026-08-25 19:02:56,743 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-249
+2026-08-25 19:02:56,772 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-250
+2026-08-25 19:02:56,798 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-251
+2026-08-25 19:02:56,818 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-252
+2026-08-25 19:02:56,843 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-253
+2026-08-25 19:02:56,875 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-254
+2026-08-25 19:02:56,899 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-255
+2026-08-25 19:02:56,918 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-256
+2026-08-25 19:02:56,944 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-257
+2026-08-25 19:02:57,009 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-259
+2026-08-25 19:02:57,019 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-260
+2026-08-25 19:02:57,043 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-261
+2026-08-25 19:02:57,072 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-262
+2026-08-25 19:02:57,098 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-258
+2026-08-25 19:02:57,102 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-263
+2026-08-25 19:02:57,148 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-264
+2026-08-25 19:02:57,158 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-265
+2026-08-25 19:02:57,168 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-266
+2026-08-25 19:02:57,193 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-267
+2026-08-25 19:02:57,219 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-268
+2026-08-25 19:02:57,317 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-271
+2026-08-25 19:02:57,318 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-272
+2026-08-25 19:02:57,324 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-270
+2026-08-25 19:02:57,324 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-269
+2026-08-25 19:02:57,341 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-273
+2026-08-25 19:02:57,370 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-274
+2026-08-25 19:02:57,393 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-275
+2026-08-25 19:02:57,427 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-276
+2026-08-25 19:02:57,441 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-277
+2026-08-25 19:02:57,467 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-278
+2026-08-25 19:02:57,544 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-280
+2026-08-25 19:02:57,544 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-279
+2026-08-25 19:02:57,546 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-281
+2026-08-25 19:02:57,594 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-283
+2026-08-25 19:02:57,624 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-284
+2026-08-25 19:02:57,633 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-282
+2026-08-25 19:02:57,646 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-285
+2026-08-25 19:02:57,666 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-286
+2026-08-25 19:02:57,694 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-287
+2026-08-25 19:02:57,720 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-288
+2026-08-25 19:02:57,742 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-289
+2026-08-25 19:02:57,786 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-290
+2026-08-25 19:02:57,793 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-291
+2026-08-25 19:02:57,817 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-292
+2026-08-25 19:02:57,867 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-294
+2026-08-25 19:02:57,875 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-293
+2026-08-25 19:02:57,894 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-295
+2026-08-25 19:02:57,917 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-296
+2026-08-25 19:02:57,944 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-297
+2026-08-25 19:02:57,972 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-298
+2026-08-25 19:02:57,994 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-299
+2026-08-25 19:02:58,019 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-300
+2026-08-25 19:02:58,045 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-301
+2026-08-25 19:02:58,071 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-302
+2026-08-25 19:02:58,108 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-303
+2026-08-25 19:02:58,117 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-304
+2026-08-25 19:02:58,143 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-305
+2026-08-25 19:02:58,193 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-307
+2026-08-25 19:02:58,219 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-308
+2026-08-25 19:02:58,243 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-309
+2026-08-25 19:02:58,272 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-310
+2026-08-25 19:02:58,298 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-311
+2026-08-25 19:02:58,318 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-312
+2026-08-25 19:02:58,327 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-306
+2026-08-25 19:02:58,342 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-313
+2026-08-25 19:02:58,367 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-314
+2026-08-25 19:02:58,442 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-317
+2026-08-25 19:02:58,453 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-315
+2026-08-25 19:02:58,454 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-316
+2026-08-25 19:02:58,468 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-318
+2026-08-25 19:02:58,493 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-319
+2026-08-25 19:02:58,518 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-320
+2026-08-25 19:02:58,545 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-321
+2026-08-25 19:02:58,566 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-322
+2026-08-25 19:02:58,598 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-323
+2026-08-25 19:02:58,619 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-324
+2026-08-25 19:02:58,644 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-325
+2026-08-25 19:02:58,669 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-326
+2026-08-25 19:02:58,695 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-327
+2026-08-25 19:02:58,717 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-328
+2026-08-25 19:02:58,742 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-329
+2026-08-25 19:02:58,768 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-330
+2026-08-25 19:02:58,793 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-331
+2026-08-25 19:02:58,819 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-332
+2026-08-25 19:02:58,844 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-333
+2026-08-25 19:02:58,873 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-334
+2026-08-25 19:02:58,894 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-335
+2026-08-25 19:02:58,919 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-336
+2026-08-25 19:02:58,943 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-337
+2026-08-25 19:02:58,969 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-338
+2026-08-25 19:02:58,993 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-339
+2026-08-25 19:02:59,017 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-340
+2026-08-25 19:02:59,044 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-341
+2026-08-25 19:02:59,067 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-342
+2026-08-25 19:02:59,092 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-343
+2026-08-25 19:02:59,116 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-344
+2026-08-25 19:02:59,142 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-345
+2026-08-25 19:02:59,167 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-346
+2026-08-25 19:02:59,193 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-347
+2026-08-25 19:02:59,218 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-348
+2026-08-25 19:02:59,243 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-349
+2026-08-25 19:02:59,269 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-350
+2026-08-25 19:02:59,292 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-351
+2026-08-25 19:02:59,381 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-353
+2026-08-25 19:02:59,381 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-352
+2026-08-25 19:02:59,384 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-354
+2026-08-25 19:02:59,397 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-355
+2026-08-25 19:02:59,417 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-356
+2026-08-25 19:02:59,442 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-357
+2026-08-25 19:02:59,473 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-358
+2026-08-25 19:02:59,500 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-359
+2026-08-25 19:02:59,517 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-360
+2026-08-25 19:02:59,546 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-361
+2026-08-25 19:02:59,569 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-362
+2026-08-25 19:02:59,675 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-363
+2026-08-25 19:02:59,676 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-364
+2026-08-25 19:02:59,684 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-365
+2026-08-25 19:02:59,684 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-366
+2026-08-25 19:02:59,691 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-367
+2026-08-25 19:02:59,718 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-368
+2026-08-25 19:02:59,746 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-369
+2026-08-25 19:02:59,767 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-370
+2026-08-25 19:02:59,792 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-371
+2026-08-25 19:02:59,825 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-372
+2026-08-25 19:02:59,842 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-373
+2026-08-25 19:02:59,869 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-374
+2026-08-25 19:02:59,926 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-375
+2026-08-25 19:02:59,927 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-376
+2026-08-25 19:02:59,944 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-377
+2026-08-25 19:03:00,004 INFO o.a.j.r.Summariser: summary +   5629 in 00:00:09 =  593.7/s Avg:   279 Min:    75 Max:   605 Err:     0 (0.00%) Active: 377 Started: 377 Finished: 0
+2026-08-25 19:03:00,007 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-379
+2026-08-25 19:03:00,020 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-380
+2026-08-25 19:03:00,047 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-381
+2026-08-25 19:03:00,069 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-382
+2026-08-25 19:03:00,095 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-383
+2026-08-25 19:03:00,124 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-384
+2026-08-25 19:03:00,138 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-378
+2026-08-25 19:03:00,147 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-385
+2026-08-25 19:03:00,173 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-386
+2026-08-25 19:03:00,206 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-387
+2026-08-25 19:03:00,233 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-388
+2026-08-25 19:03:00,258 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-389
+2026-08-25 19:03:00,307 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-391
+2026-08-25 19:03:00,322 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-392
+2026-08-25 19:03:00,343 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-393
+2026-08-25 19:03:00,368 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-394
+2026-08-25 19:03:00,372 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-390
+2026-08-25 19:03:00,410 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-395
+2026-08-25 19:03:00,418 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-396
+2026-08-25 19:03:00,442 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-397
+2026-08-25 19:03:00,467 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-398
+2026-08-25 19:03:00,508 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-399
+2026-08-25 19:03:00,587 INFO o.a.j.t.JMeterThread: Thread started: Customers 1-400
+2026-08-25 19:03:30,006 INFO o.a.j.r.Summariser: summary +  46080 in 00:00:30 = 1535.7/s Avg:   260 Min:   145 Max:   727 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+2026-08-25 19:03:30,007 INFO o.a.j.r.Summariser: summary =  51709 in 00:00:39 = 1309.5/s Avg:   262 Min:    75 Max:   727 Err:     0 (0.00%)
+2026-08-25 19:03:35,566 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-16
+2026-08-25 19:03:35,566 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-16
+2026-08-25 19:03:35,569 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-14
+2026-08-25 19:03:35,569 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-14
+2026-08-25 19:03:35,592 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-1
+2026-08-25 19:03:35,593 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-1
+2026-08-25 19:03:35,594 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-11
+2026-08-25 19:03:35,594 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-11
+2026-08-25 19:03:35,594 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-49
+2026-08-25 19:03:35,594 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-49
+2026-08-25 19:03:35,597 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-15
+2026-08-25 19:03:35,598 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-15
+2026-08-25 19:03:35,601 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-61
+2026-08-25 19:03:35,601 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-61
+2026-08-25 19:03:35,601 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-62
+2026-08-25 19:03:35,601 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-62
+2026-08-25 19:03:35,617 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-55
+2026-08-25 19:03:35,617 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-55
+2026-08-25 19:03:35,619 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-26
+2026-08-25 19:03:35,619 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-26
+2026-08-25 19:03:35,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-65
+2026-08-25 19:03:35,626 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-65
+2026-08-25 19:03:35,630 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-12
+2026-08-25 19:03:35,630 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-12
+2026-08-25 19:03:35,632 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-19
+2026-08-25 19:03:35,632 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-19
+2026-08-25 19:03:35,633 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-67
+2026-08-25 19:03:35,633 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-67
+2026-08-25 19:03:35,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-4
+2026-08-25 19:03:35,634 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-4
+2026-08-25 19:03:35,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-41
+2026-08-25 19:03:35,635 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-41
+2026-08-25 19:03:35,638 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-28
+2026-08-25 19:03:35,638 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-28
+2026-08-25 19:03:35,639 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-6
+2026-08-25 19:03:35,639 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-6
+2026-08-25 19:03:35,641 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-89
+2026-08-25 19:03:35,641 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-89
+2026-08-25 19:03:35,644 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-30
+2026-08-25 19:03:35,644 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-30
+2026-08-25 19:03:35,647 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-18
+2026-08-25 19:03:35,647 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-18
+2026-08-25 19:03:35,648 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-31
+2026-08-25 19:03:35,649 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-31
+2026-08-25 19:03:35,649 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-23
+2026-08-25 19:03:35,649 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-23
+2026-08-25 19:03:35,652 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-10
+2026-08-25 19:03:35,653 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-10
+2026-08-25 19:03:35,656 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-76
+2026-08-25 19:03:35,657 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-76
+2026-08-25 19:03:35,659 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-13
+2026-08-25 19:03:35,659 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-13
+2026-08-25 19:03:35,662 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-121
+2026-08-25 19:03:35,662 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-121
+2026-08-25 19:03:35,664 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-104
+2026-08-25 19:03:35,664 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-104
+2026-08-25 19:03:35,669 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-128
+2026-08-25 19:03:35,669 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-127
+2026-08-25 19:03:35,669 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-25
+2026-08-25 19:03:35,670 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-128
+2026-08-25 19:03:35,670 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-25
+2026-08-25 19:03:35,670 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-3
+2026-08-25 19:03:35,670 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-127
+2026-08-25 19:03:35,671 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-3
+2026-08-25 19:03:35,671 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-122
+2026-08-25 19:03:35,672 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-122
+2026-08-25 19:03:35,672 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-87
+2026-08-25 19:03:35,672 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-106
+2026-08-25 19:03:35,672 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-78
+2026-08-25 19:03:35,673 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-87
+2026-08-25 19:03:35,673 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-78
+2026-08-25 19:03:35,673 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-106
+2026-08-25 19:03:35,674 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-82
+2026-08-25 19:03:35,674 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-82
+2026-08-25 19:03:35,674 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-43
+2026-08-25 19:03:35,674 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-43
+2026-08-25 19:03:35,675 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-112
+2026-08-25 19:03:35,675 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-112
+2026-08-25 19:03:35,682 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-72
+2026-08-25 19:03:35,682 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-72
+2026-08-25 19:03:35,684 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-42
+2026-08-25 19:03:35,684 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-47
+2026-08-25 19:03:35,684 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-42
+2026-08-25 19:03:35,684 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-47
+2026-08-25 19:03:35,684 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-2
+2026-08-25 19:03:35,685 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-2
+2026-08-25 19:03:35,689 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-33
+2026-08-25 19:03:35,689 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-33
+2026-08-25 19:03:35,689 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-160
+2026-08-25 19:03:35,690 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-160
+2026-08-25 19:03:35,690 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-48
+2026-08-25 19:03:35,690 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-48
+2026-08-25 19:03:35,697 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-80
+2026-08-25 19:03:35,699 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-80
+2026-08-25 19:03:35,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-60
+2026-08-25 19:03:35,699 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-60
+2026-08-25 19:03:35,705 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-36
+2026-08-25 19:03:35,705 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-36
+2026-08-25 19:03:35,713 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-22
+2026-08-25 19:03:35,713 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-64
+2026-08-25 19:03:35,713 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-22
+2026-08-25 19:03:35,713 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-77
+2026-08-25 19:03:35,713 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-64
+2026-08-25 19:03:35,714 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-77
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-53
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-84
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-91
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-96
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-53
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-91
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-84
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-7
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-96
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-7
+2026-08-25 19:03:35,717 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-99
+2026-08-25 19:03:35,718 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-99
+2026-08-25 19:03:35,721 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-161
+2026-08-25 19:03:35,721 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-168
+2026-08-25 19:03:35,722 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-161
+2026-08-25 19:03:35,721 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-204
+2026-08-25 19:03:35,721 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-165
+2026-08-25 19:03:35,722 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-168
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-204
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-165
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-71
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-71
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-45
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-45
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-59
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-59
+2026-08-25 19:03:35,723 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-166
+2026-08-25 19:03:35,725 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-58
+2026-08-25 19:03:35,725 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-166
+2026-08-25 19:03:35,725 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-58
+2026-08-25 19:03:35,725 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-34
+2026-08-25 19:03:35,725 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-34
+2026-08-25 19:03:35,725 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-131
+2026-08-25 19:03:35,727 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-131
+2026-08-25 19:03:35,727 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-147
+2026-08-25 19:03:35,727 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-203
+2026-08-25 19:03:35,728 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-203
+2026-08-25 19:03:35,728 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-147
+2026-08-25 19:03:35,731 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-8
+2026-08-25 19:03:35,731 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-184
+2026-08-25 19:03:35,731 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-8
+2026-08-25 19:03:35,731 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-184
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-20
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-9
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-20
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-9
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-118
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-51
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-118
+2026-08-25 19:03:35,738 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-51
+2026-08-25 19:03:35,739 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-191
+2026-08-25 19:03:35,739 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-178
+2026-08-25 19:03:35,740 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-191
+2026-08-25 19:03:35,740 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-178
+2026-08-25 19:03:35,740 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-174
+2026-08-25 19:03:35,740 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-171
+2026-08-25 19:03:35,740 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-209
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-174
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-209
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-171
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-130
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-130
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-44
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-44
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-39
+2026-08-25 19:03:35,745 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-21
+2026-08-25 19:03:35,743 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-35
+2026-08-25 19:03:35,745 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-39
+2026-08-25 19:03:35,745 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-21
+2026-08-25 19:03:35,745 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-35
+2026-08-25 19:03:35,748 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-46
+2026-08-25 19:03:35,748 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-46
+2026-08-25 19:03:35,749 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-69
+2026-08-25 19:03:35,749 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-69
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-239
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-239
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-159
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-81
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-159
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-73
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-155
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-152
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-73
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-81
+2026-08-25 19:03:35,750 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-155
+2026-08-25 19:03:35,751 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-152
+2026-08-25 19:03:35,751 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-5
+2026-08-25 19:03:35,751 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-5
+2026-08-25 19:03:35,751 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-164
+2026-08-25 19:03:35,752 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-164
+2026-08-25 19:03:35,752 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-132
+2026-08-25 19:03:35,752 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-132
+2026-08-25 19:03:35,753 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-225
+2026-08-25 19:03:35,753 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-172
+2026-08-25 19:03:35,753 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-225
+2026-08-25 19:03:35,753 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-85
+2026-08-25 19:03:35,754 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-172
+2026-08-25 19:03:35,754 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-85
+2026-08-25 19:03:35,754 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-29
+2026-08-25 19:03:35,754 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-29
+2026-08-25 19:03:35,759 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-250
+2026-08-25 19:03:35,759 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-32
+2026-08-25 19:03:35,759 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-250
+2026-08-25 19:03:35,759 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-32
+2026-08-25 19:03:35,761 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-92
+2026-08-25 19:03:35,762 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-92
+2026-08-25 19:03:35,762 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-185
+2026-08-25 19:03:35,762 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-185
+2026-08-25 19:03:35,762 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-149
+2026-08-25 19:03:35,763 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-149
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-234
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-179
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-234
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-240
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-179
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-105
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-240
+2026-08-25 19:03:35,764 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-105
+2026-08-25 19:03:35,765 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-27
+2026-08-25 19:03:35,765 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-27
+2026-08-25 19:03:35,765 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-192
+2026-08-25 19:03:35,766 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-63
+2026-08-25 19:03:35,766 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-192
+2026-08-25 19:03:35,766 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-63
+2026-08-25 19:03:35,767 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-17
+2026-08-25 19:03:35,767 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-17
+2026-08-25 19:03:35,767 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-50
+2026-08-25 19:03:35,767 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-50
+2026-08-25 19:03:35,770 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-177
+2026-08-25 19:03:35,770 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-177
+2026-08-25 19:03:35,773 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-257
+2026-08-25 19:03:35,773 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-257
+2026-08-25 19:03:35,775 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-215
+2026-08-25 19:03:35,775 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-83
+2026-08-25 19:03:35,775 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-215
+2026-08-25 19:03:35,776 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-83
+2026-08-25 19:03:35,777 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-244
+2026-08-25 19:03:35,778 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-244
+2026-08-25 19:03:35,781 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-276
+2026-08-25 19:03:35,782 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-276
+2026-08-25 19:03:35,782 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-199
+2026-08-25 19:03:35,782 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-199
+2026-08-25 19:03:35,783 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-183
+2026-08-25 19:03:35,783 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-146
+2026-08-25 19:03:35,784 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-183
+2026-08-25 19:03:35,784 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-146
+2026-08-25 19:03:35,784 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-56
+2026-08-25 19:03:35,784 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-56
+2026-08-25 19:03:35,784 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-181
+2026-08-25 19:03:35,784 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-181
+2026-08-25 19:03:35,785 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-301
+2026-08-25 19:03:35,785 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-301
+2026-08-25 19:03:35,789 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-113
+2026-08-25 19:03:35,789 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-113
+2026-08-25 19:03:35,789 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-74
+2026-08-25 19:03:35,790 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-134
+2026-08-25 19:03:35,790 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-74
+2026-08-25 19:03:35,790 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-134
+2026-08-25 19:03:35,792 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-123
+2026-08-25 19:03:35,793 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-211
+2026-08-25 19:03:35,793 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-123
+2026-08-25 19:03:35,793 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-211
+2026-08-25 19:03:35,793 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-243
+2026-08-25 19:03:35,793 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-243
+2026-08-25 19:03:35,794 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-120
+2026-08-25 19:03:35,795 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-120
+2026-08-25 19:03:35,795 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-145
+2026-08-25 19:03:35,795 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-145
+2026-08-25 19:03:35,797 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-189
+2026-08-25 19:03:35,797 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-189
+2026-08-25 19:03:35,799 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-37
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-126
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-37
+2026-08-25 19:03:35,799 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-24
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-52
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-24
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-126
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-52
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-143
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-143
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-228
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-228
+2026-08-25 19:03:35,801 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-176
+2026-08-25 19:03:35,803 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-139
+2026-08-25 19:03:35,803 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-176
+2026-08-25 19:03:35,803 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-139
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-88
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-100
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-88
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-100
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-38
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-38
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-144
+2026-08-25 19:03:35,805 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-144
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-320
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-57
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-320
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-57
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-40
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-285
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-40
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-285
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-114
+2026-08-25 19:03:35,807 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-79
+2026-08-25 19:03:35,808 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-114
+2026-08-25 19:03:35,808 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-79
+2026-08-25 19:03:35,808 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-197
+2026-08-25 19:03:35,809 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-66
+2026-08-25 19:03:35,809 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-148
+2026-08-25 19:03:35,809 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-197
+2026-08-25 19:03:35,809 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-66
+2026-08-25 19:03:35,809 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-148
+2026-08-25 19:03:35,810 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-312
+2026-08-25 19:03:35,810 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-312
+2026-08-25 19:03:35,810 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-133
+2026-08-25 19:03:35,810 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-133
+2026-08-25 19:03:35,810 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-68
+2026-08-25 19:03:35,810 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-68
+2026-08-25 19:03:35,812 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-117
+2026-08-25 19:03:35,812 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-117
+2026-08-25 19:03:35,812 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-167
+2026-08-25 19:03:35,812 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-167
+2026-08-25 19:03:35,812 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-252
+2026-08-25 19:03:35,812 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-252
+2026-08-25 19:03:35,816 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-154
+2026-08-25 19:03:35,816 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-124
+2026-08-25 19:03:35,816 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-103
+2026-08-25 19:03:35,817 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-213
+2026-08-25 19:03:35,817 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-154
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-103
+2026-08-25 19:03:35,817 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-124
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-284
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-213
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-95
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-284
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-196
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-95
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-196
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-111
+2026-08-25 19:03:35,818 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-111
+2026-08-25 19:03:35,819 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-150
+2026-08-25 19:03:35,819 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-150
+2026-08-25 19:03:35,819 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-186
+2026-08-25 19:03:35,819 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-135
+2026-08-25 19:03:35,820 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-135
+2026-08-25 19:03:35,820 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-186
+2026-08-25 19:03:35,821 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-108
+2026-08-25 19:03:35,821 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-207
+2026-08-25 19:03:35,821 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-278
+2026-08-25 19:03:35,821 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-169
+2026-08-25 19:03:35,822 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-54
+2026-08-25 19:03:35,821 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-108
+2026-08-25 19:03:35,822 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-54
+2026-08-25 19:03:35,822 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-278
+2026-08-25 19:03:35,822 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-207
+2026-08-25 19:03:35,822 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-169
+2026-08-25 19:03:35,822 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-295
+2026-08-25 19:03:35,822 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-295
+2026-08-25 19:03:35,823 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-316
+2026-08-25 19:03:35,823 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-238
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-238
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-241
+2026-08-25 19:03:35,823 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-316
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-241
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-275
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-311
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-311
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-230
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-275
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-230
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-101
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-291
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-97
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-180
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-97
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-180
+2026-08-25 19:03:35,824 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-101
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-291
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-170
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-321
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-214
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-170
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-321
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-214
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-86
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-86
+2026-08-25 19:03:35,826 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-382
+2026-08-25 19:03:35,827 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-382
+2026-08-25 19:03:35,835 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-308
+2026-08-25 19:03:35,835 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-140
+2026-08-25 19:03:35,836 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-308
+2026-08-25 19:03:35,836 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-292
+2026-08-25 19:03:35,836 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-140
+2026-08-25 19:03:35,837 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-70
+2026-08-25 19:03:35,837 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-328
+2026-08-25 19:03:35,837 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-292
+2026-08-25 19:03:35,837 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-70
+2026-08-25 19:03:35,837 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-328
+2026-08-25 19:03:35,837 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-331
+2026-08-25 19:03:35,838 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-331
+2026-08-25 19:03:35,838 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-93
+2026-08-25 19:03:35,838 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-93
+2026-08-25 19:03:35,838 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-222
+2026-08-25 19:03:35,838 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-255
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-222
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-125
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-125
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-255
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-352
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-302
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-352
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-302
+2026-08-25 19:03:35,839 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-94
+2026-08-25 19:03:35,840 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-94
+2026-08-25 19:03:35,840 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-395
+2026-08-25 19:03:35,840 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-395
+2026-08-25 19:03:35,840 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-265
+2026-08-25 19:03:35,840 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-198
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-265
+2026-08-25 19:03:35,840 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-379
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-198
+2026-08-25 19:03:35,840 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-116
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-75
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-369
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-116
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-379
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-75
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-369
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-327
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-327
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-330
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-330
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-358
+2026-08-25 19:03:35,841 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-358
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-368
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-163
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-368
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-163
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-157
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-266
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-266
+2026-08-25 19:03:35,848 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-157
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-334
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-247
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-182
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-334
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-247
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-109
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-182
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-109
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-229
+2026-08-25 19:03:35,851 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-229
+2026-08-25 19:03:35,850 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-90
+2026-08-25 19:03:35,851 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-90
+2026-08-25 19:03:35,851 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-242
+2026-08-25 19:03:35,851 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-242
+2026-08-25 19:03:35,851 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-272
+2026-08-25 19:03:35,852 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-272
+2026-08-25 19:03:35,852 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-98
+2026-08-25 19:03:35,852 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-98
+2026-08-25 19:03:35,852 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-300
+2026-08-25 19:03:35,852 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-300
+2026-08-25 19:03:35,852 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-357
+2026-08-25 19:03:35,853 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-357
+2026-08-25 19:03:35,853 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-107
+2026-08-25 19:03:35,853 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-107
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-102
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-282
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-136
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-282
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-136
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-102
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-367
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-367
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-267
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-290
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-267
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-290
+2026-08-25 19:03:35,854 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-329
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-343
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-329
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-343
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-221
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-226
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-355
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-221
+2026-08-25 19:03:35,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-341
+2026-08-25 19:03:35,856 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-341
+2026-08-25 19:03:35,856 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-226
+2026-08-25 19:03:35,856 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-355
+2026-08-25 19:03:35,857 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-274
+2026-08-25 19:03:35,857 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-110
+2026-08-25 19:03:35,857 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-274
+2026-08-25 19:03:35,857 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-110
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-366
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-162
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-366
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-141
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-162
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-287
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-141
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-287
+2026-08-25 19:03:35,860 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-119
+2026-08-25 19:03:35,862 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-119
+2026-08-25 19:03:35,862 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-249
+2026-08-25 19:03:35,862 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-249
+2026-08-25 19:03:35,863 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-142
+2026-08-25 19:03:35,863 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-323
+2026-08-25 19:03:35,863 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-158
+2026-08-25 19:03:35,863 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-142
+2026-08-25 19:03:35,863 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-323
+2026-08-25 19:03:35,863 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-158
+2026-08-25 19:03:35,864 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-310
+2026-08-25 19:03:35,864 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-253
+2026-08-25 19:03:35,864 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-310
+2026-08-25 19:03:35,864 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-253
+2026-08-25 19:03:35,865 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-319
+2026-08-25 19:03:35,865 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-319
+2026-08-25 19:03:35,866 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-383
+2026-08-25 19:03:35,866 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-194
+2026-08-25 19:03:35,866 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-383
+2026-08-25 19:03:35,866 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-194
+2026-08-25 19:03:35,866 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-388
+2026-08-25 19:03:35,866 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-388
+2026-08-25 19:03:35,867 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-346
+2026-08-25 19:03:35,867 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-200
+2026-08-25 19:03:35,867 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-346
+2026-08-25 19:03:35,867 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-200
+2026-08-25 19:03:35,868 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-286
+2026-08-25 19:03:35,868 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-260
+2026-08-25 19:03:35,868 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-286
+2026-08-25 19:03:35,868 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-260
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-386
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-231
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-386
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-231
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-289
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-289
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-217
+2026-08-25 19:03:35,869 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-217
+2026-08-25 19:03:35,870 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-151
+2026-08-25 19:03:35,870 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-115
+2026-08-25 19:03:35,870 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-151
+2026-08-25 19:03:35,870 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-115
+2026-08-25 19:03:35,871 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-359
+2026-08-25 19:03:35,871 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-359
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-273
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-273
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-375
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-235
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-190
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-235
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-190
+2026-08-25 19:03:35,872 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-375
+2026-08-25 19:03:35,873 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-224
+2026-08-25 19:03:35,873 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-263
+2026-08-25 19:03:35,873 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-224
+2026-08-25 19:03:35,873 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-263
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-353
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-353
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-129
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-201
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-129
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-201
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-156
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-305
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-156
+2026-08-25 19:03:35,874 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-305
+2026-08-25 19:03:35,875 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-317
+2026-08-25 19:03:35,875 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-317
+2026-08-25 19:03:35,875 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-173
+2026-08-25 19:03:35,875 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-173
+2026-08-25 19:03:35,878 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-206
+2026-08-25 19:03:35,878 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-206
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-138
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-138
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-256
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-256
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-360
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-277
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-227
+2026-08-25 19:03:35,882 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-277
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-210
+2026-08-25 19:03:35,880 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-360
+2026-08-25 19:03:35,882 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-210
+2026-08-25 19:03:35,882 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-227
+2026-08-25 19:03:35,883 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-303
+2026-08-25 19:03:35,883 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-137
+2026-08-25 19:03:35,883 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-137
+2026-08-25 19:03:35,883 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-303
+2026-08-25 19:03:35,884 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-233
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-233
+2026-08-25 19:03:35,884 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-332
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-175
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-216
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-248
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-332
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-175
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-220
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-297
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-216
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-269
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-297
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-220
+2026-08-25 19:03:35,887 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-269
+2026-08-25 19:03:35,886 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-248
+2026-08-25 19:03:35,887 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-246
+2026-08-25 19:03:35,887 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-246
+2026-08-25 19:03:35,887 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-205
+2026-08-25 19:03:35,887 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-268
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-212
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-268
+2026-08-25 19:03:35,887 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-283
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-205
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-212
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-283
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-219
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-219
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-350
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-251
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-350
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-251
+2026-08-25 19:03:35,888 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-195
+2026-08-25 19:03:35,889 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-195
+2026-08-25 19:03:35,889 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-258
+2026-08-25 19:03:35,889 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-258
+2026-08-25 19:03:35,889 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-356
+2026-08-25 19:03:35,889 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-356
+2026-08-25 19:03:35,889 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-259
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-376
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-296
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-259
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-376
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-296
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-371
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-281
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-324
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-280
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-281
+2026-08-25 19:03:35,890 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-342
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-342
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-335
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-262
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-335
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-371
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-280
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-262
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-324
+2026-08-25 19:03:35,891 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-400
+2026-08-25 19:03:35,892 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-400
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-153
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-193
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-153
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-374
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-261
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-223
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-381
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-336
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-336
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-193
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-374
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-188
+2026-08-25 19:03:35,895 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-208
+2026-08-25 19:03:35,895 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-188
+2026-08-25 19:03:35,895 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-208
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-381
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-261
+2026-08-25 19:03:35,894 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-223
+2026-08-25 19:03:35,895 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-187
+2026-08-25 19:03:35,897 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-187
+2026-08-25 19:03:35,895 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-236
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-236
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-254
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-370
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-270
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-270
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-370
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-378
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-378
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-254
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-202
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-397
+2026-08-25 19:03:35,898 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-264
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-304
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-397
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-304
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-264
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-318
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-202
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-237
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-318
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-396
+2026-08-25 19:03:35,899 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-237
+2026-08-25 19:03:35,900 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-396
+2026-08-25 19:03:35,901 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-333
+2026-08-25 19:03:35,901 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-245
+2026-08-25 19:03:35,901 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-232
+2026-08-25 19:03:35,902 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-232
+2026-08-25 19:03:35,901 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-333
+2026-08-25 19:03:35,901 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-245
+2026-08-25 19:03:35,902 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-326
+2026-08-25 19:03:35,902 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-218
+2026-08-25 19:03:35,902 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-326
+2026-08-25 19:03:35,902 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-218
+2026-08-25 19:03:35,902 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-309
+2026-08-25 19:03:35,903 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-362
+2026-08-25 19:03:35,903 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-309
+2026-08-25 19:03:35,903 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-362
+2026-08-25 19:03:35,903 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-299
+2026-08-25 19:03:35,903 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-345
+2026-08-25 19:03:35,903 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-299
+2026-08-25 19:03:35,904 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-345
+2026-08-25 19:03:35,904 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-315
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-315
+2026-08-25 19:03:35,904 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-288
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-288
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-314
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-314
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-271
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-391
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-271
+2026-08-25 19:03:35,905 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-391
+2026-08-25 19:03:35,909 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-380
+2026-08-25 19:03:35,909 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-380
+2026-08-25 19:03:35,911 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-387
+2026-08-25 19:03:35,911 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-348
+2026-08-25 19:03:35,911 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-279
+2026-08-25 19:03:35,913 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-313
+2026-08-25 19:03:35,913 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-348
+2026-08-25 19:03:35,913 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-313
+2026-08-25 19:03:35,913 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-279
+2026-08-25 19:03:35,913 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-344
+2026-08-25 19:03:35,913 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-344
+2026-08-25 19:03:35,911 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-387
+2026-08-25 19:03:35,914 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-337
+2026-08-25 19:03:35,914 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-372
+2026-08-25 19:03:35,914 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-372
+2026-08-25 19:03:35,914 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-354
+2026-08-25 19:03:35,914 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-354
+2026-08-25 19:03:35,913 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-399
+2026-08-25 19:03:35,914 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-337
+2026-08-25 19:03:35,914 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-399
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-338
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-338
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-307
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-307
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-363
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-363
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-306
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-306
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-339
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-339
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-392
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-392
+2026-08-25 19:03:35,915 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-349
+2026-08-25 19:03:35,916 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-349
+2026-08-25 19:03:35,916 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-393
+2026-08-25 19:03:35,916 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-361
+2026-08-25 19:03:35,917 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-393
+2026-08-25 19:03:35,917 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-361
+2026-08-25 19:03:35,917 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-325
+2026-08-25 19:03:35,917 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-294
+2026-08-25 19:03:35,917 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-325
+2026-08-25 19:03:35,917 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-294
+2026-08-25 19:03:35,918 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-389
+2026-08-25 19:03:35,918 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-389
+2026-08-25 19:03:35,918 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-364
+2026-08-25 19:03:35,918 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-384
+2026-08-25 19:03:35,918 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-384
+2026-08-25 19:03:35,918 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-364
+2026-08-25 19:03:35,919 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-377
+2026-08-25 19:03:35,919 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-377
+2026-08-25 19:03:35,919 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-390
+2026-08-25 19:03:35,919 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-298
+2026-08-25 19:03:35,920 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-298
+2026-08-25 19:03:35,919 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-390
+2026-08-25 19:03:35,920 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-293
+2026-08-25 19:03:35,921 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-293
+2026-08-25 19:03:35,920 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-322
+2026-08-25 19:03:35,921 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-322
+2026-08-25 19:03:35,924 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-347
+2026-08-25 19:03:35,924 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-373
+2026-08-25 19:03:35,924 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-347
+2026-08-25 19:03:35,924 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-373
+2026-08-25 19:03:35,931 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-340
+2026-08-25 19:03:35,931 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-385
+2026-08-25 19:03:35,931 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-394
+2026-08-25 19:03:35,932 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-394
+2026-08-25 19:03:35,932 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-385
+2026-08-25 19:03:35,932 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-340
+2026-08-25 19:03:35,932 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-365
+2026-08-25 19:03:35,932 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-365
+2026-08-25 19:03:35,934 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-351
+2026-08-25 19:03:35,934 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-351
+2026-08-25 19:03:35,934 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Customers 1-398
+2026-08-25 19:03:35,934 INFO o.a.j.t.JMeterThread: Thread finished: Customers 1-398
+2026-08-25 19:03:35,934 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-08-25 19:03:35,944 INFO o.a.j.r.Summariser: summary +  10335 in 00:00:06 = 1740.8/s Avg:   230 Min:   116 Max:   333 Err:     0 (0.00%) Active: 0 Started: 400 Finished: 400
+2026-08-25 19:03:35,946 INFO o.a.j.r.Summariser: summary =  62044 in 00:00:45 = 1365.9/s Avg:   257 Min:    75 Max:   727 Err:     0 (0.00%)

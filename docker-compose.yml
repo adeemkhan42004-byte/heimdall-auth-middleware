@@ -1,0 +1,95 @@
+# =============================================================================
+#  Heimdall - application and datastore.
+#
+#  Redis is the ONLY datastore (decision D1). There is no relational database
+#  anywhere in this project, and adding one would contradict the chosen stack.
+#
+#  Start:   docker compose up -d --build
+#  Logs:    docker compose logs -f app
+#  Stop:    docker compose down          (keeps the volume, so registrations live)
+#  Wipe:    docker compose down -v       (DESTROYS registered authenticators)
+# =============================================================================
+
+services:
+
+  redis:
+    image: redis:7-alpine
+    container_name: heimdall-redis
+    restart: unless-stopped
+    # ------------------------------------------------------------------------
+    # appendonly yes is NOT optional here.
+    #
+    # durable:pubkey:* holds registered WebAuthn public keys and carries no TTL
+    # by design. Without AOF those keys live only in memory, so a restart
+    # silently unregisters every enrolled device - and the failure presents days
+    # later as a WebAuthn bug rather than as data loss. This single flag is the
+    # difference.
+    #
+    # everysec rather than always: a fsync per write would cap throughput well
+    # below the 1,500 req/sec target, and the worst case it buys is one second
+    # of ephemeral counters, which rebuild themselves.
+    # ------------------------------------------------------------------------
+    command: >
+      redis-server
+      --appendonly yes
+      --appendfsync everysec
+      --save ""
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    # Not published to the host. Only the application needs to reach Redis, and
+    # an exposed Redis with no password is a well-known way to lose a machine.
+    expose:
+      - "6379"
+
+  app:
+    build: .
+    container_name: heimdall-app
+    restart: unless-stopped
+    depends_on:
+      redis:
+        # Wait for Redis to answer PING, not merely to have been created. The
+        # application fails fast on an unreachable datastore, so starting it
+        # first just produces a crash loop.
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      # These are the placeholders application.yml actually declares, rather
+      # than the relaxed-binding equivalents - the app's own contract.
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+      # ----------------------------------------------------------------------
+      # Everything below is a secret or a per-deployment value, so it comes
+      # from the environment and never from a committed file. Set them in a
+      # .env file beside this one, which .gitignore already excludes.
+      #
+      # FAM_STATIC_DOMAIN is load-bearing twice over: it is the WebAuthn RP ID
+      # and the origin-bound suffix in the OTP message. Changing it invalidates
+      # every registered authenticator, so it is pinned, not generated.
+      # ----------------------------------------------------------------------
+      FAM_STATIC_DOMAIN: ${FAM_STATIC_DOMAIN:?set FAM_STATIC_DOMAIN in .env}
+      FAM_ADMIN_API_KEY: ${FAM_ADMIN_API_KEY:?set FAM_ADMIN_API_KEY in .env}
+
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-sandbox.smtp.mailtrap.io}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-2525}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+
+      FAM_PROCESSOR_KEY_ID: ${FAM_PROCESSOR_KEY_ID:-}
+      FAM_PROCESSOR_SECRET_KEY: ${FAM_PROCESSOR_SECRET_KEY:-}
+
+      # EMAIL for a demonstration; NONE for load runs and bot simulation, which
+      # drive thousands of transactions and would otherwise exhaust the mail
+      # provider's allowance in seconds.
+      FAM_OTP_DELIVERY: ${FAM_OTP_DELIVERY:-EMAIL}
+
+volumes:
+  # Named, so `docker compose down` does not take the registered authenticators
+  # with it. Only `down -v` does that, and it should be typed deliberately.
+  redis-data:

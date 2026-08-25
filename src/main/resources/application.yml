@@ -1,0 +1,171 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      # The target is 1,500 req/sec. The default of 200 worker threads
+      # becomes the ceiling long before the application does.
+      max: 400
+      min-spare: 40
+    # Connections accepted and held while workers are busy. Too small and a
+    # burst is refused at the socket rather than queued, which presents as a
+    # connection error and looks like the service being down.
+    max-connections: 10000
+    accept-count: 500
+    connection-timeout: 20s
+
+spring:
+  application:
+    name: frictionless-auth-middleware
+  config:
+    # Local secrets (Mailtrap credentials, ngrok domain) live in
+    # application-local.yml, which is gitignored. "optional:" means the app
+    # still starts without it, so the repo stays runnable for anyone.
+    import: optional:file:./application-local.yml
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          # Pooling is mandatory for the 1,500 RPS target: a single shared
+          # connection serialises the hot path. Requires commons-pool2 on the
+          # classpath, otherwise these settings are silently ignored.
+          # Sized against Tomcat's worker count, not plucked from the air. At
+          # 32 the pool - not the application and not Redis - was the ceiling:
+          # roughly six round trips per request at about a millisecond each
+          # means 32 connections cap out near 880 req/sec, and a measured run
+          # sat at 677 with the machine only 21% busy and Redis answering
+          # 101,000 ops/sec inside its container. Threads were queueing for a
+          # connection, nothing more.
+          enabled: true
+          max-active: 200
+          max-idle: 200
+          min-idle: 32
+          max-wait: 200ms
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+  health:
+    redis:
+      # Enabled from P2 onward: Redis is now a hard dependency, so the app being
+      # "UP" while Redis is unreachable would be a lie.
+      enabled: true
+    mail:
+      # OFF deliberately. Spring's mail health indicator opens an authenticated
+      # SMTP connection on EVERY /actuator/health call. Any monitoring or polling
+      # of that endpoint becomes a stream of SMTP logins, and Mailtrap answers
+      # "535 Too many failed login attempts" - which then looks like a credentials
+      # bug. Delivery failures surface as 502 on /txn/initiate, which is the
+      # signal that actually matters.
+      enabled: false
+
+# ---------------------------------------------------------------------------
+# Every tunable in the system, in one place. Bound to and validated by
+# com.srmcem.fam.config.FamProperties. Out-of-range values fail startup.
+# ---------------------------------------------------------------------------
+fam:
+  # Anti-carding sliding window, in seconds (module 2, P7).
+  velocity-window: 60
+  # Score in [0,1] at or above which a request is ELEVATED rather than LOW (module 3, P9).
+  risk-threshold: 0.65
+  # Value at or above which biometric step-up is required regardless of score (module 4, P11).
+  step-up-amount: 5000.00
+  # Lifetime of ephemeral:otp:* keys, in seconds (module 1, P3).
+  otp-ttl-seconds: 120
+  # Digits per generated OTP (module 1, P3).
+  otp-length: 6
+  # Wrong guesses allowed before the challenge is destroyed (module 1, P3).
+  otp-max-attempts: 3
+  # Product name shown to customers: email sender, subject line, and the
+  # checkout page heading from P5. Cosmetic - nothing keys off it.
+  brand-name: Heimdall
+  # The public origin this middleware is served from. Overridden in
+  # application-local.yml with the real ngrok domain. Pinned in two places and
+  # must not change once WebAuthn keys exist:
+  #   - the origin-bound suffix of every OTP message (WebOTP, P4/P5)
+  #   - the WebAuthn RP ID (P10)
+  static-domain: localhost:8080
+  # Sender address on OTP emails (module 1, P4).
+  otp-from-address: no-reply@heimdall.local
+  # Demo recipient. TransactionRequest carries no
+  # customer contact - in production the merchant supplies it, and the merchant
+  # frontend is an external system. Mailtrap captures every message regardless
+  # of the To: address, so one configured recipient is enough to demonstrate.
+  otp-to-address: customer@example.test
+  # Whether OTP messages actually get sent. EMAIL for normal operation and for
+  # any demonstration; NONE for load runs and bot simulation, which drive
+  # thousands of transactions and would otherwise exhaust the provider quota
+  # within seconds - and would measure the mail provider rather than this
+  # service. Override per run:  -Dfam.otp-delivery=NONE
+  otp-delivery: EMAIL
+  # A hard ceiling on messages sent per calendar day, enforced below every
+  # switch. The provider here is a free sandbox with a small monthly
+  # allowance, and that allowance has been spent twice by accident - once by
+  # checkpoint scripts, once by a stray load run against an instance still set
+  # to deliver. Both times the only protection was a flag somebody was meant
+  # to pass. This is the limit that does not depend on remembering.
+  # Set to 0 to disable the ceiling.
+  otp-daily-budget: 25
+  # Credential for the read-only fraud feed at /admin/risk-events (P13).
+  # Belongs in application-local.yml. Blank here on purpose: with no key the
+  # endpoint refuses every request, and an admin endpoint left open because
+  # nobody configured it is worse than one that is simply broken.
+  admin-api-key: ""
+  # ---------------------------------------------------------------------
+  # Anti-carding thresholds (module 2, P8). Tuned for demonstration, not for
+  # a production merchant - a real deployment would derive these from its own
+  # traffic. Every one is read here rather than compiled in.
+  # ---------------------------------------------------------------------
+  scoring:
+    # Attempts from one address inside fam.velocity-window before the IP
+    # signal saturates. This is the TC04 signal.
+    ip-velocity-threshold: 20
+    # Attempts from one device inside the same window.
+    device-velocity-threshold: 15
+    # Attempts against one card hash. Lower on purpose: one card being retried
+    # is a stronger indication than one busy address, which might be a college
+    # or an office behind a single NAT.
+    card-velocity-threshold: 5
+    # Distinct addresses one fingerprint may appear behind before the
+    # cross-address signal saturates. This is the TC05 signal.
+    cross-ip-threshold: 5
+    # Correlation horizon for the above - fifteen minutes, deliberately far
+    # longer than the sixty-second velocity window. Low-and-slow traffic is
+    # invisible over sixty seconds; being invisible there is the whole attack.
+    cross-ip-window-seconds: 900
+    # Score at or above which flagBot() returns true.
+    bot-threshold: 0.80
+  # ---------------------------------------------------------------------
+  # Payment processor sandbox (P12). ONE sandbox.
+  #
+  # Stripe was the original choice, but onboarding in India is invite-only,
+  # so a test account cannot be created; the equivalent Indian sandbox is used
+  # instead. The processor is an external system either way (ch. 1.2) and the
+  # middleware behaves identically behind either one.
+  #
+  # Credentials belong in application-local.yml and never here. Left blank, the
+  # client reports itself unconfigured rather than pretending to have charged
+  # anyone.
+  #
+  # No card number reaches this server, so there is nothing card-shaped to send:
+  # the request carries an amount and a reference, and nothing else.
+  # ---------------------------------------------------------------------
+  processor:
+    endpoint: https://api.razorpay.com/v1/orders
+    key-id: ""
+    secret-key: ""
+    currency: INR
+  # Default lifetime applied by SessionStore.expire(key) when no explicit
+  # duration is given - backs SessionStore.ttlSeconds (module 5).
+  session-ttl-seconds: 900
+
+logging:
+  level:
+    com.srmcem.fam: INFO

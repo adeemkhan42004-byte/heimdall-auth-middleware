@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Heimdall load plan - TC06.
+
+  Target: 1,500 req/sec sustained, p95 under 250 ms.
+
+  Every virtual user carries a UNIQUE fingerprint and source address. That is
+  deliberate and it is what makes the measurement honest: 1,500 requests per
+  second sharing one identity is an attack, and the shield would refuse it
+  after about ten requests. The plan would then be measuring how fast the
+  service says no, which is not the number being sought. Distinct
+  identities exercise the full hot path: fingerprint, three velocity windows,
+  cross-address correlation, scoring, routing, OTP generation and storage.
+
+  Before running, start the app with delivery suppressed and logging at WARN,
+  or the run measures the mail provider and the disk instead. The exact
+  command is in loadtest/run-load-test.ps1, which is also the supported way
+  to run this plan.
+
+  KEEP-ALIVE IS NOT OPTIONAL HERE. Without connection reuse each request
+  opens a fresh TCP connection, and Windows holds only about 16,000 dynamic
+  ports, each stuck in TIME_WAIT for two minutes. At a few hundred requests a
+  second the port table is exhausted within twenty seconds and the run fills
+  with connection failures - measuring the operating system rather than the
+  service. A first run here produced 24,580 of them.
+
+  NOTE: no double hyphen may appear anywhere in an XML comment, which is why
+  the command line lives in the script rather than here.
+-->
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Heimdall - TC06 throughput">
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="host" elementType="Argument">
+            <stringProp name="Argument.name">host</stringProp>
+            <stringProp name="Argument.value">${__P(host,localhost)}</stringProp>
+          </elementProp>
+          <elementProp name="port" elementType="Argument">
+            <stringProp name="Argument.name">port</stringProp>
+            <stringProp name="Argument.value">${__P(port,8080)}</stringProp>
+          </elementProp>
+          <elementProp name="threads" elementType="Argument">
+            <stringProp name="Argument.name">threads</stringProp>
+            <stringProp name="Argument.value">${__P(threads,300)}</stringProp>
+          </elementProp>
+          <elementProp name="rampup" elementType="Argument">
+            <stringProp name="Argument.name">rampup</stringProp>
+            <stringProp name="Argument.value">${__P(rampup,20)}</stringProp>
+          </elementProp>
+          <elementProp name="duration" elementType="Argument">
+            <stringProp name="Argument.name">duration</stringProp>
+            <stringProp name="Argument.value">${__P(duration,90)}</stringProp>
+          </elementProp>
+          <elementProp name="targetRps" elementType="Argument">
+            <stringProp name="Argument.name">targetRps</stringProp>
+            <stringProp name="Argument.value">${__P(targetRps,1500)}</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Customers">
+        <stringProp name="ThreadGroup.num_threads">${threads}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${rampup}</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">${duration}</stringProp>
+        <stringProp name="ThreadGroup.delay">0</stringProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop">
+          <boolProp name="LoopController.continue_forever">true</boolProp>
+          <intProp name="LoopController.loops">-1</intProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+
+        <!--
+          A fresh identity per iteration. Without this every request shares one
+          fingerprint, the shield blocks the lot, and the run measures rejection
+          latency rather than the work the service actually does.
+        -->
+        <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Fresh identity">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="script">
+def id = org.apache.jmeter.util.JMeterUtils.getRandomInt(1000000)
+vars.put("fp", "load" + ctx.getThreadNum() + id + System.nanoTime())
+// A wide address space, so no single address accumulates velocity.
+vars.put("ip", "10." +
+    (int)(Math.random()*250) + "." +
+    (int)(Math.random()*250) + "." +
+    (1 + (int)(Math.random()*250)))
+vars.put("ts", java.time.Instant.now().toString())
+          </stringProp>
+        </JSR223PreProcessor>
+        <hashTree/>
+
+        <!-- Paces the whole group to the target rate rather than running flat out. -->
+        <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="Hold the target rate">
+          <doubleProp>
+            <name>throughput</name>
+            <value>90000</value>
+            <savedValue>0.0</savedValue>
+          </doubleProp>
+          <intProp name="calcMode">2</intProp>
+        </ConstantThroughputTimer>
+        <hashTree/>
+
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST /txn/initiate">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/txn/initiate</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{"merchantId":"merchant-001","deviceSignals":{"fingerprint":"${fp}","canvas":"c0ffee1234567890","webglRenderer":"ANGLE (NVIDIA GeForce RTX 3050)","webglVendor":"Google Inc.","fontCount":"29","platform":"Win32","webdriver":"false"},"amount":1999.00,"timestamp":"${ts}"}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Headers">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">X-Forwarded-For</stringProp>
+                <stringProp name="Header.value">${ip}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+
+          <!-- A 403 means the shield refused it, which is NOT a successful sample. -->
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Expect 200">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <intProp name="Assertion.test_type">8</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+
+        <ResultCollector guiclass="SimpleDataWriter" testclass="ResultCollector" testname="Results">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time><latency>true</latency><timestamp>true</timestamp>
+              <success>true</success><label>true</label><code>true</code>
+              <message>false</message><threadName>true</threadName>
+              <dataType>false</dataType><encoding>false</encoding>
+              <assertions>false</assertions><subresults>false</subresults>
+              <responseData>false</responseData><samplerData>false</samplerData>
+              <xml>false</xml><fieldNames>true</fieldNames><responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders><responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>false</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes><sentBytes>true</sentBytes>
+              <threadCounts>true</threadCounts><idleTime>true</idleTime><connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

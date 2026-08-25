@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060c">
+<meta name="referrer" content="no-referrer">
+<title>Secure checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap">
+<link rel="stylesheet" href="/css/heimdall.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128737;</text></svg>">
+</head>
+<body>
+
+<!-- The Bifrost. Decorative: the page is entirely usable without it. -->
+<canvas id="bifrost" aria-hidden="true"></canvas>
+
+<main class="shell">
+
+  <header class="brand">
+    <span class="brand__eye" aria-hidden="true">
+      <!-- The watchman's eye: Heimdall sees what approaches the bridge. -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.8 12S5.5 5.5 12 5.5 22.2 12 22.2 12 18.5 18.5 12 18.5 1.8 12 1.8 12Z"/>
+        <circle cx="12" cy="12" r="3.1"/>
+      </svg>
+    </span>
+    <span class="brand__name" data-brand>Heimdall</span>
+    <span class="brand__badge">Secure checkout</span>
+  </header>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- STEP 1 - what is being paid                                         -->
+  <!-- ------------------------------------------------------------------ -->
+  <section class="card" data-step="order" aria-labelledby="order-heading">
+    <span class="eyebrow">Northwind Books</span>
+    <h1 class="card__title" id="order-heading">Confirm payment</h1>
+
+    <div class="order">
+      <div class="order__row">
+        <span class="order__label">Order</span>
+        <span class="order__value">#NW-40318</span>
+      </div>
+      <div class="order__row">
+        <span class="order__label">Card</span>
+        <span class="order__value order__value--mono">
+          <span class="dots" aria-hidden="true"></span> 4242
+        </span>
+      </div>
+      <div class="order__row order__row--total">
+        <span class="order__label">Total</span>
+        <span class="amount">
+          <span class="amount__symbol">&#8377;</span>
+          <!--
+            Editable so the routing can be demonstrated live. The value crosses
+            fam.step-up-amount or it does not, and the server decides which -
+            nothing here predicts the outcome, it only chooses the input.
+          -->
+          <input class="amount__input" data-amount-input type="text"
+                 inputmode="numeric" autocomplete="off" spellcheck="false"
+                 aria-label="Amount to pay" value="1,999">
+          <span class="order__paise">.00</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="presets" data-presets>
+      <button class="preset" type="button" data-preset="499">&#8377;499</button>
+      <button class="preset is-on" type="button" data-preset="1999">&#8377;1,999</button>
+      <button class="preset" type="button" data-preset="9000">&#8377;9,000</button>
+      <button class="preset" type="button" data-preset="49000">&#8377;49,000</button>
+    </div>
+
+    <p class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="10.5" width="17" height="10.5" rx="2"/>
+        <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/>
+      </svg>
+      <span>Card details are tokenised in your browser.</span>
+    </p>
+
+    <button class="btn btn--primary" type="button" data-action="pay">
+      <span class="btn__label">Pay &#8377;<span data-pay-amount>1,999</span></span>
+      <span class="btn__spinner" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- STEP 2 - Hofund: the key that turns                                 -->
+  <!-- ------------------------------------------------------------------ -->
+  <section class="card is-hidden" data-step="otp" aria-labelledby="otp-heading">
+    <span class="eyebrow" data-otp-eyebrow>One-time code</span>
+    <h1 class="card__title" id="otp-heading">Enter your code</h1>
+
+    <form class="otp" data-otp-form novalidate>
+      <div class="otp__field">
+        <label class="visually-hidden" for="otp-input">One-time code</label>
+        <!--
+          One input, six runes. WebOTP and iOS Security Code AutoFill both
+          target a SINGLE field carrying autocomplete="one-time-code"; six
+          separate inputs is the usual reason auto-fill silently never
+          appears. The runes below only mirror this field's value.
+        -->
+        <input
+          id="otp-input"
+          class="otp__input"
+          type="text"
+          name="otp"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          pattern="[0-9]*"
+          maxlength="6"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          aria-describedby="otp-status">
+        <div class="otp__runes" data-otp-runes aria-hidden="true"></div>
+      </div>
+
+      <!-- Hofund. Charges one segment per digit; ignites only when whole. -->
+      <div class="hofund" data-hofund aria-hidden="true">
+        <span class="hofund__hilt"></span>
+        <span class="hofund__blade">
+          <span class="hofund__edge" data-hofund-edge></span>
+        </span>
+        <span class="hofund__tip" data-hofund-tip></span>
+      </div>
+
+      <p class="watch" data-webotp-hint hidden>
+        <span class="watch__pulse" aria-hidden="true"></span>
+        Listening
+      </p>
+
+      <div class="meter" data-meter>
+        <div class="meter__track">
+          <div class="meter__bar" data-meter-bar></div>
+        </div>
+        <span class="meter__text"><span data-countdown>2:00</span></span>
+      </div>
+
+      <p class="status" id="otp-status" role="status" aria-live="polite" data-status></p>
+
+      <button class="btn btn--primary" type="submit" data-action="verify" disabled>
+        <span class="btn__label">Verify</span>
+        <span class="btn__spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- STEP 2b - the second gate                                           -->
+  <!-- ------------------------------------------------------------------ -->
+  <section class="card is-hidden" data-step="stepup" aria-labelledby="stepup-heading">
+    <span class="eyebrow">One more step</span>
+    <h1 class="card__title" id="stepup-heading">Confirm it&rsquo;s you</h1>
+
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5 4.5 5.8v6c0 4.4 3.1 8 7.5 9 4.4-1 7.5-4.6 7.5-9v-6z"/>
+        <path d="M12 10.2v3.4M12 16.4h.01"/>
+      </svg>
+    </div>
+
+    <div class="order">
+      <div class="order__row order__row--total">
+        <span class="order__label">Confirming</span>
+        <span class="order__amount" data-stepup-amount>&#8377;1,999<span class="order__paise">.00</span></span>
+      </div>
+    </div>
+
+    <p class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.5 4.5 5.8v6c0 4.4 3.1 8 7.5 9 4.4-1 7.5-4.6 7.5-9v-6z"/>
+      </svg>
+      <span>Your fingerprint never leaves this device.</span>
+    </p>
+
+    <p class="status" role="status" aria-live="polite" data-stepup-status></p>
+
+    <button class="btn btn--primary" type="button" data-action="confirm">
+      <span class="btn__label">Confirm with fingerprint</span>
+      <span class="btn__spinner" aria-hidden="true"></span>
+    </button>
+    <div style="height:.65rem"></div>
+    <button class="btn btn--ghost" type="button" data-action="decline">Not now</button>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- STEP 3 - the bridge opens, or it does not                           -->
+  <!-- ------------------------------------------------------------------ -->
+  <section class="card card--result is-hidden" data-step="result" aria-labelledby="result-heading">
+    <div class="verdict" data-result-icon></div>
+    <h1 class="card__title" id="result-heading" data-result-title></h1>
+    <p class="card__sub" data-result-message></p>
+    <p class="receipt" data-receipt hidden></p>
+    <button class="btn btn--ghost" type="button" data-action="restart">Start again</button>
+  </section>
+
+</main>
+
+<script src="/js/bifrost.js"></script>
+<script src="/js/fingerprint.js"></script>
+<script src="/js/checkout.js"></script>
+</body>
+</html>

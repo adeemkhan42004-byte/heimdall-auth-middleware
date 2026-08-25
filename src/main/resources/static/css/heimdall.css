@@ -1,0 +1,948 @@
+/* ===================================================================
+   Heimdall - checkout surface.
+
+   Hand-written, no frameworks, no CSS libraries. Mobile-first.
+
+   The visual language mirrors the architecture rather than decorating
+   it: Heimdall guards the bridge, Hofund is the key that turns, and the
+   Bifrost opens only once the guardian is satisfied. A declined
+   biometric visibly seals the bridge - which is TC03, watchable.
+   =================================================================== */
+
+/*
+  Sora for display, Inter for text.
+
+  Chakra Petch was here first and its letterforms have literally cut corners.
+  That reads as a game HUD, and it was quietly doing half the work of making
+  this surface feel blocky - the notched buttons and notched code cells were
+  only echoing the typeface. Sora keeps a technical edge without the notches
+  and holds up at 2rem; Inter is the most neutral, best-fitted UI face there
+  is at small sizes and has proper tabular numerals, which a payment total
+  needs.
+*/
+:root {
+  --display: 'Sora', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --text:    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+             Roboto, 'Helvetica Neue', sans-serif;
+
+  --ink:         #f2f6ff;
+  --ink-dim:     #97a4c4;
+  --ink-faint:   #5d6a8c;
+
+  --glass:       rgba(16, 20, 36, 0.62);
+  --glass-edge:  rgba(150, 180, 255, 0.14);
+
+  --gold:        #ffc85c;
+  --gold-deep:   #d99a22;
+  --cyan:        #58d7ff;
+  --violet:      #9d7bff;
+  --aurora:      #4fe0a8;
+  --ember:       #ff6b7a;
+
+  --radius:      20px;
+  --radius-sm:   13px;
+  /* One radius for every control. Nothing on this page has a cut corner. */
+  --radius-ctl:  14px;
+
+  --ease:        cubic-bezier(.19, 1, .22, 1);
+  --ease-soft:   cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Numerals never reflow as they change - a total that jitters looks broken. */
+.order__value--mono, .amount__input, .otp__rune, .meter__text, .order__amount {
+  font-variant-numeric: tabular-nums;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: #05060c;
+  /*
+    The scrim is a pseudo-element that deliberately bleeds past its box, and
+    a bleeding pseudo-element still widens the document. overflow-x on body
+    alone does not stop mobile browsers scrolling; it has to be on the root.
+    clip rather than hidden, so no scroll container is created.
+  */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.15rem
+           max(1.5rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  /* Light type on a dark, moving ground: without this it renders thick and
+     slightly smeared on Windows. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  background: transparent;
+  overflow-x: clip;
+}
+
+/* ------------------------------------------------------- the bridge */
+
+#bifrost {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  /* The canvas is decorative; the page is readable without it. */
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ shell */
+
+.shell {
+  width: 100%;
+  max-width: 27rem;
+  position: relative;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+
+.is-hidden { display: none !important; }
+
+/* ------------------------------------------------------------ brand */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0 0 1.25rem .2rem;
+}
+
+.brand__eye {
+  position: relative;
+  width: 2.15rem; height: 2.15rem;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--gold);
+  background:
+    radial-gradient(120% 120% at 30% 20%, rgba(255,200,92,.22), transparent 70%),
+    rgba(255,255,255,.04);
+  border: 1px solid rgba(255, 200, 92, .28);
+  box-shadow: 0 0 22px -8px rgba(255, 200, 92, .55);
+}
+.brand__eye svg { width: 1.15rem; height: 1.15rem; }
+
+/* The watchman's gaze: a slow sweep across the mark. */
+.brand__eye::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg,
+    transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  /*
+    alternate, so the light travels across and then travels back. Without
+    it the sweep reaches the far edge and jumps to the near one between two
+    frames, which reads as a glitch rather than as a gaze.
+  */
+  animation: sweep 5s var(--ease-soft) infinite alternate;
+}
+@keyframes sweep {
+  0%,  38% { transform: translateX(-120%); }   /* rest at the near edge */
+  62%,100% { transform: translateX(120%); }    /* rest at the far edge  */
+}
+
+.brand__name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: .155em;
+  text-transform: uppercase;
+  background: linear-gradient(92deg, #fff 10%, var(--gold) 55%, #fff 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand__badge {
+  margin-left: auto;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: .59rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: .32rem .62rem;
+  border: 1px solid rgba(150,180,255,.14);
+  border-radius: 100px;
+  background: rgba(255,255,255,.02);
+}
+
+/* ------------------------------------------------------------- card */
+
+/*
+  There is no panel, and there is no longer a dark cloud either.
+
+  A translucent dark box on a dark background is the default shape of every
+  web app, so the box went first. What replaced it was a near-opaque black
+  scrim - and that turned out to be the same mistake wearing a softer edge.
+  It bought legibility by painting out the bridge, which is the one thing on
+  this page anybody actually looks at. The surface read as dark and heavy
+  because it WAS: a 90%-black cloud sitting on the best part of the design.
+
+  Legibility now comes from BLUR rather than from blackness. The veil below
+  defocuses what is behind the text and lifts it very slightly, so the
+  Bifrost keeps its colour and its motion and simply goes soft where words
+  need to sit. A radial mask means it fades out on every side and never
+  acquires an edge - the thing that would turn it back into a shape.
+*/
+.card {
+  position: relative;
+  padding: 2.1rem 0.35rem 0.6rem;
+  animation: arrive .6s var(--ease) both;
+}
+
+/* The veil. Frosted, not black; edgeless on purpose. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -14% -7%;
+  z-index: -1;
+  pointer-events: none;
+
+  /*
+    saturate() above 1 matters here. Blurring alone washes the bridge toward
+    grey exactly where it is most visible, and a grey Bifrost is the thing
+    the dying-bridge animation uses to mean "blocked" - so the idle surface
+    must never drift into it.
+  */
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  backdrop-filter: blur(26px) saturate(135%);
+
+  background:
+    radial-gradient(70% 52% at 50% 44%,
+                    rgba(7, 10, 22, .58) 0%,
+                    rgba(7, 10, 22, .40) 52%,
+                    rgba(7, 10, 22, .12) 78%,
+                    rgba(7, 10, 22, 0) 100%);
+
+  -webkit-mask-image: radial-gradient(74% 58% at 50% 46%,
+                      #000 40%, rgba(0,0,0,.55) 72%, transparent 100%);
+  mask-image: radial-gradient(74% 58% at 50% 46%,
+              #000 40%, rgba(0,0,0,.55) 72%, transparent 100%);
+}
+
+/* A single line of spectral light above the heading - the bridge, end-on. */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: .35rem;
+  width: 64px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan) 55%, transparent);
+  box-shadow: 0 0 16px 0 rgba(255,200,92,.75);
+}
+
+.card__title {
+  margin: 0 0 1.5rem;
+  font-family: var(--display);
+  font-size: 2.05rem;
+  font-weight: 600;
+  line-height: 1.1;
+  /* Sora sets wider than Chakra Petch did; it wants pulling in at this size. */
+  letter-spacing: -.028em;
+  /* Tight and close, not the heavy black halo the old scrim needed. */
+  text-shadow: 0 1px 12px rgba(2,4,10,.75);
+}
+
+/* A single terse line, when one is genuinely needed. Most steps need none. */
+.card__sub {
+  margin: -.95rem 0 1.25rem;
+  color: var(--ink-dim);
+  font-size: .84rem;
+}
+
+/* Uppercase micro-label. Does the work a sentence used to. */
+.eyebrow {
+  display: block;
+  margin: 0 0 .7rem;
+  font-family: var(--display);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------ order */
+
+.order {
+  margin: 1.15rem 0 1rem;
+  border: 0;
+  background: none;
+}
+
+.order__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .58rem 0;
+  border-bottom: 1px solid rgba(150,180,255,.08);
+  font-size: .86rem;
+}
+.order__row:last-child { border-bottom: 0; }
+
+.order__label {
+  color: var(--ink-faint);
+  font-family: var(--display);
+  font-size: .63rem;
+  font-weight: 600;
+  letter-spacing: .155em;
+  text-transform: uppercase;
+}
+.order__value { font-weight: 540; }
+.order__value--mono { font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+
+.dots {
+  display: inline-block;
+  width: 2rem;
+  border-bottom: 2px dotted var(--ink-faint);
+  transform: translateY(-.22rem);
+}
+
+.order__row--total {
+  padding-top: 1.05rem;
+  padding-bottom: .2rem;
+  align-items: baseline;
+  border-bottom: 0;
+}
+
+.order__amount {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-shadow: 0 0 34px rgba(255,200,92,.28);
+}
+.order__paise {
+  font-size: .82rem;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.note {
+  margin: 0 0 1.15rem;
+  font-size: .74rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  display: flex;
+  gap: .45rem;
+}
+.note svg { flex: none; width: .9rem; height: .9rem; margin-top: .12rem; opacity: .7; }
+
+/* ----------------------------------------------------------- amount */
+
+/*
+  The total is an input rather than text, so the routing can be demonstrated
+  live: type a figure above the step-up threshold and the next transaction
+  takes the other path. It is styled to read as the number it replaces, not
+  as a form field - a visible box here would make the checkout look like a
+  form to be filled rather than a total to be confirmed.
+*/
+.amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .06em;
+}
+
+.amount__symbol {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+}
+
+.amount__input {
+  width: 4.6ch;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(255,200,92,.35);
+  background: transparent;
+  font-family: var(--display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-align: right;
+  text-shadow: 0 0 34px rgba(255,200,92,.28);
+  transition: border-color .2s, width .18s var(--ease);
+}
+.amount__input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+.amount__input::-webkit-outer-spin-button,
+.amount__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------------------------------------------------------- presets */
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .1rem 0 1.15rem;
+}
+
+.preset {
+  flex: 1 1 auto;
+  padding: .42rem .1rem;
+  border: 1px solid rgba(150,180,255,.16);
+  background: rgba(255,255,255,.03);
+  color: var(--ink-dim);
+  font-family: var(--display);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  cursor: pointer;
+  border-radius: 100px;
+  transition: color .18s, border-color .18s, background .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.preset:hover { color: var(--ink); border-color: rgba(150,180,255,.3); }
+.preset.is-on {
+  color: var(--gold);
+  border-color: rgba(255,200,92,.45);
+  background: rgba(255,200,92,.08);
+}
+.preset:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---------------------------------------------------------- buttons */
+
+.btn {
+  position: relative;
+  width: 100%;
+  min-height: 3.25rem;
+  display: grid;
+  place-items: center;
+  padding: .9rem 1rem;
+  border: 0;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -.004em;
+  border-radius: var(--radius-ctl);
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s var(--ease), filter .18s var(--ease), opacity .2s;
+}
+
+.btn__label, .btn__spinner { grid-area: 1 / 1; z-index: 1; }
+
+.btn--primary {
+  color: #0a0710;
+  background: linear-gradient(100deg, var(--gold) 0%, #ffdf9b 45%, var(--gold) 100%);
+  box-shadow:
+    0 14px 40px -16px rgba(255, 200, 92, .85),
+    0 0 0 1px rgba(255, 224, 150, .4) inset;
+}
+
+/* Light travelling across the button, like the bridge itself. */
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,
+    transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
+  transform: translateX(-130%);
+  animation: shimmer 4.5s var(--ease-soft) infinite;
+}
+@keyframes shimmer {
+  0%, 55%  { transform: translateX(-130%); }
+  80%,100% { transform: translateX(130%); }
+}
+
+.btn--ghost {
+  color: var(--ink);
+  /* Glass, like the code cells - not a dark slab with a line around it. */
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(160,190,255,.20),
+    inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+}
+
+.btn:active:not(:disabled) { transform: scale(.982); filter: brightness(.94); }
+.btn:disabled { opacity: .42; cursor: not-allowed; }
+.btn:disabled::after { animation: none; }
+.btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.btn__spinner {
+  width: 1.2rem; height: 1.2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(10,7,16,.25);
+  border-top-color: #0a0710;
+  opacity: 0;
+  animation: spin .68s linear infinite;
+}
+.btn--ghost .btn__spinner { border-color: rgba(242,246,255,.25); border-top-color: var(--ink); }
+.btn.is-busy .btn__label { opacity: 0; }
+.btn.is-busy .btn__spinner { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================ HOFUND
+   The key that opens the bridge.
+
+   A blade of light beneath the code. It charges one segment per digit,
+   and ignites only when the full code is present - the visual answer to
+   "is the key complete?". On a wrong code it goes ember-red and
+   shatters back to nothing.
+   ================================================================= */
+
+.hofund {
+  position: relative;
+  height: 26px;
+  margin: .15rem 0 1rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Pommel: the fixed point the blade grows from. */
+.hofund__hilt {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2cf, var(--gold-deep));
+  box-shadow: 0 0 14px -2px var(--gold), 0 0 3px rgba(255,255,255,.9) inset;
+}
+
+/* The blade's dark channel, before any charge. */
+.hofund__blade {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  margin-left: -3px;
+  border-radius: 2px;
+  background: rgba(150, 180, 255, .10);
+  overflow: hidden;
+}
+
+/* The charged portion. Width is driven from JS, one step per digit. */
+.hofund__edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 2px;
+  background: linear-gradient(90deg,
+    var(--gold-deep), var(--gold) 40%, #fff6dd 85%, #fff);
+  box-shadow: 0 0 16px -2px var(--gold), 0 0 34px -6px rgba(255,200,92,.6);
+  transition: width .34s var(--ease), background .3s, box-shadow .3s;
+}
+
+/* Tip: a point of light riding the leading edge of the blade. */
+.hofund__tip {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px; height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 16px 3px var(--gold);
+  opacity: 0;
+  transition: left .34s var(--ease), opacity .25s;
+}
+.hofund.is-charging .hofund__tip { opacity: 1; }
+
+/* Fully drawn: the blade sings. */
+.hofund.is-ignited .hofund__edge {
+  box-shadow: 0 0 26px 1px var(--gold), 0 0 60px -4px rgba(255,200,92,.85);
+  animation: bladePulse 1.5s var(--ease-soft) infinite;
+}
+@keyframes bladePulse {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.35); }
+}
+
+/* Refused: the key does not turn. */
+.hofund.is-broken .hofund__edge {
+  background: linear-gradient(90deg, #8b2230, var(--ember) 60%, #ffb0ba);
+  box-shadow: 0 0 20px -2px var(--ember);
+}
+.hofund.is-broken { animation: bladeShatter .45s var(--ease); }
+@keyframes bladeShatter {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-5px); }
+  55%  { transform: translateX(4px); }
+  80%  { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* -------------------------------------------------------------- otp */
+
+.otp { display: block; }
+.otp__field { position: relative; margin: 0 0 .1rem; }
+
+/*
+  One real input laid transparent over the runes.
+
+  WebOTP and iOS Security Code AutoFill both target a SINGLE field with
+  autocomplete="one-time-code". Splitting it into six inputs is the usual
+  reason auto-fill silently never appears, so the real field stays one
+  input and the runes below only mirror its value.
+*/
+.otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;              /* below 16px, iOS zooms the page on focus */
+  text-align: center;
+  letter-spacing: 2rem;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+.otp__input:focus { outline: none; }
+.otp__input::selection { background: transparent; }
+
+.otp__runes {
+  display: grid;
+  grid-template-columns: repeat(var(--otp-len, 6), 1fr);
+  gap: .42rem;
+}
+
+/*
+  Six cells of lit glass, not six dark boxes.
+
+  These were filled almost to opacity with near-black and cut at the corners,
+  which made the most prominent element on the page a row of small dark
+  blocks. They now hold light instead: a barely-there white glass over a
+  blurred bridge, a hairline rim, and a highlight along the top edge the way
+  glass catches light. Empty they recede; filled they glow rather than
+  darken.
+*/
+.otp__rune {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  min-height: 3.4rem;
+  display: grid;
+  place-items: center;
+
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+
+  border: 0;
+  border-radius: var(--radius-ctl);
+  background: linear-gradient(180deg,
+              rgba(255,255,255,.062), rgba(255,255,255,.018));
+  box-shadow:
+    inset 0 0 0 1px rgba(160,190,255,.13),
+    inset 0 1px 0 rgba(255,255,255,.13);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+  transition: background .28s var(--ease), transform .28s var(--ease),
+              box-shadow .28s var(--ease), color .2s;
+}
+
+.otp__rune.is-filled {
+  color: #fff;
+  background: linear-gradient(180deg,
+              rgba(255,200,92,.20), rgba(255,200,92,.05));
+  box-shadow:
+    inset 0 0 0 1px rgba(255,200,92,.55),
+    inset 0 1px 0 rgba(255,236,190,.35),
+    0 0 30px -10px var(--gold);
+  animation: runeStrike .32s var(--ease);
+}
+
+@keyframes runeStrike {
+  0%   { transform: scale(.82) rotate(-2deg); }
+  55%  { transform: scale(1.07) rotate(1deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Where the caret sits. */
+.otp__rune.is-active {
+  box-shadow:
+    inset 0 0 0 1px rgba(88,215,255,.75),
+    0 0 0 3px rgba(88, 215, 255, .12),
+    0 0 28px -9px var(--cyan);
+}
+
+/* Arrived on its own - the whole code at once. */
+.otp__runes.is-autofilled .otp__rune {
+  box-shadow:
+    inset 0 0 0 1px rgba(79,224,168,.6),
+    inset 0 1px 0 rgba(200,255,232,.28),
+    0 0 30px -10px var(--aurora);
+}
+
+.otp__runes.is-wrong .otp__rune {
+  background: linear-gradient(180deg, rgba(255,107,122,.16), rgba(255,107,122,.03));
+  box-shadow:
+    inset 0 0 0 1px rgba(255,107,122,.62),
+    0 0 30px -12px var(--ember);
+}
+.otp__runes.is-wrong { animation: bladeShatter .45s var(--ease); }
+
+/* ------------------------------------------------- webotp watch hint */
+
+.watch {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .9rem;
+  font-size: .8rem;
+  color: var(--ink-dim);
+}
+
+.watch__pulse {
+  flex: none;
+  width: .48rem; height: .48rem;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 0 rgba(88,215,255,.55);
+  animation: watchPulse 2s ease-out infinite;
+}
+@keyframes watchPulse {
+  70%  { box-shadow: 0 0 0 .6rem rgba(88,215,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(88,215,255,0); }
+}
+
+/* ------------------------------------------------------------ meter */
+
+.meter { margin: 0 0 .9rem; }
+
+.meter__track {
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(150,180,255,.1);
+  overflow: hidden;
+}
+
+.meter__bar {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan), var(--aurora));
+  transform-origin: left;
+  transition: transform 1s linear, background .5s;
+}
+.meter__bar.is-low { background: linear-gradient(90deg, var(--gold), var(--ember)); }
+
+.meter__text {
+  display: block;
+  margin-top: .45rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------- status */
+
+.status {
+  margin: 0 0 .9rem;
+  min-height: 1.15rem;
+  font-size: .82rem;
+  color: var(--ink-dim);
+}
+.status.is-error { color: var(--ember); }
+.status.is-ok    { color: var(--aurora); }
+
+/* ---------------------------------------------------------- step-up */
+
+.seal {
+  position: relative;
+  width: 4.5rem; height: 4.5rem;
+  margin: .1rem auto .95rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gold);
+  background: radial-gradient(circle at 50% 45%, rgba(255,200,92,.16), transparent 68%);
+  border: 1px solid rgba(255,200,92,.28);
+}
+.seal svg { width: 1.8rem; height: 1.8rem; }
+
+/* Two rings turning against each other - the gate, waiting. */
+.seal::before, .seal::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: rgba(255,200,92,.5);
+  border-right-color: rgba(88,215,255,.32);
+  animation: ringSpin 4.5s linear infinite;
+}
+.seal::after {
+  inset: -13px;
+  border-top-color: rgba(157,123,255,.28);
+  border-left-color: rgba(79,224,168,.22);
+  animation-duration: 7.5s;
+  animation-direction: reverse;
+}
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+
+/* ----------------------------------------------------------- result */
+
+.card--result { text-align: center; }
+
+/*
+  The one screen that has to survive a white frame.
+
+  Every other step sits over a bridge that idles dark, so a light veil is
+  plenty. This one appears at the exact moment the bridge ERUPTS, and the
+  eruption paints the whole frame near-white - measured, light text on it
+  falls to 2.9:1, which is unreadable. The heavier tint here is not a return
+  to the old black cloud; it is the one place the background is brighter than
+  the type rather than darker, and the only screen where that ever happens.
+*/
+.card--result::before {
+  background:
+    radial-gradient(72% 56% at 50% 46%,
+                    rgba(5, 7, 16, .88) 0%,
+                    rgba(5, 7, 16, .74) 50%,
+                    rgba(5, 7, 16, .30) 80%,
+                    rgba(5, 7, 16, 0) 100%);
+}
+
+/*
+  And a close dark halo on the verdict copy, because even a heavy tint cannot
+  fully cover a frame flashed to pure white. Tight enough to be invisible
+  against the dark idle bridge.
+*/
+.card--result .card__title,
+.card--result .card__sub {
+  text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 16px rgba(0,0,0,.85);
+}
+
+.verdict {
+  width: 4.2rem; height: 4.2rem;
+  margin: .3rem auto 1.15rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  animation: runeStrike .5s var(--ease);
+}
+.verdict.is-open {
+  color: var(--aurora);
+  background: radial-gradient(circle, rgba(79,224,168,.18), transparent 70%);
+  border: 1px solid rgba(79,224,168,.4);
+  box-shadow: 0 0 45px -12px var(--aurora);
+}
+.verdict.is-sealed {
+  color: var(--ember);
+  background: radial-gradient(circle, rgba(255,107,122,.16), transparent 70%);
+  border: 1px solid rgba(255,107,122,.38);
+  box-shadow: 0 0 45px -12px var(--ember);
+}
+
+.card--result .card__sub { margin-bottom: 1.35rem; }
+
+.receipt {
+  margin: 0 0 1.2rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .68rem;
+  letter-spacing: .04em;
+  color: var(--ink-faint);
+  word-break: break-all;
+}
+
+/* ------------------------------------------------------------- foot */
+
+/*
+  Used only by the enrolment page, which reports the RP ID a credential was
+  bound to. That is worth showing: a domain change silently invalidates every
+  registered key, and this line is the fastest way to see it has happened.
+
+  The checkout had a footer too, narrating how the code got entered. It was
+  removed - the auto-fill rate is measured server-side by AutofillMetrics and
+  served from /metrics/autofill, so the sentence proved nothing the report
+  does not, and a checkout that explains its own mechanism reads as a demo
+  rather than as a product.
+*/
+.foot {
+  margin: 1.1rem .2rem 0;
+  min-height: 1rem;
+  font-size: .68rem;
+  letter-spacing: .04em;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------ mobile */
+
+/*
+  On a narrow screen the content is nearly as tall as the viewport, so
+  centring it puts the text exactly where the bridge runs and hides the
+  bridge completely. Anchoring the content high leaves the lower third to
+  the Bifrost, which is where it is actually legible.
+*/
+@media (max-width: 640px) {
+  body {
+    align-items: flex-start;
+    padding-top: max(1.1rem, env(safe-area-inset-top));
+  }
+
+  .card { padding: 1.6rem .25rem .5rem; }
+
+  .card__title { font-size: 1.85rem; }
+
+  .order__amount { font-size: 2.3rem; }
+
+  /* Tighter still, so the bridge keeps its band. */
+  .card::before { inset: -9% -4%; }
+
+  /*
+    The step-up screen is the tallest of the four and had the least room
+    above the bridge. The seal is decorative, so it gives up the space.
+  */
+  .amount__symbol, .amount__input { font-size: 2.3rem; }
+  .presets { margin-bottom: .95rem; }
+  .preset { font-size: .72rem; padding: .38rem .1rem; }
+
+  .seal { width: 3.7rem; height: 3.7rem; margin: 0 auto .75rem; }
+  .seal svg { width: 1.5rem; height: 1.5rem; }
+}
+
+/* ---------------------------------------------------- accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+

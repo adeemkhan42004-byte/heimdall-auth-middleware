@@ -1,0 +1,34 @@
+{
+  "POST /txn/initiate" : {
+    "transaction" : "POST /txn/initiate",
+    "sampleCount" : 85757,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 54.664155695744554,
+    "medianResTime" : 47.0,
+    "minResTime" : 11.0,
+    "maxResTime" : 315.0,
+    "pct1ResTime" : 87.0,
+    "pct2ResTime" : 103.0,
+    "pct3ResTime" : 149.9900000000016,
+    "throughput" : 1451.196398957593,
+    "receivedKBytesPerSec" : 495.67604949318036,
+    "sentKBytesPerSec" : 749.4577131614461
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 85757,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 54.664155695744554,
+    "medianResTime" : 47.0,
+    "minResTime" : 11.0,
+    "maxResTime" : 315.0,
+    "pct1ResTime" : 87.0,
+    "pct2ResTime" : 103.0,
+    "pct3ResTime" : 149.9900000000016,
+    "throughput" : 1451.196398957593,
+    "receivedKBytesPerSec" : 495.67604949318036,
+    "sentKBytesPerSec" : 749.4577131614461
+  }
+}

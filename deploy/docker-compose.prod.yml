@@ -1,0 +1,108 @@
+# =============================================================================
+#  Heimdall - production stack.
+#
+#  Differs from the development compose file in three ways that matter:
+#
+#    1. The application is NOT published to the host. Only nginx is reachable,
+#       so every request arrives having passed through the proxy that rewrites
+#       X-Forwarded-For. Publishing 8080 would let anyone bypass that and
+#       forge a source address, defeating the shield's address dimension.
+#    2. nginx terminates TLS. WebAuthn and WebOTP both refuse an insecure
+#       origin, so HTTPS is a functional requirement, not hardening.
+#    3. certbot renews the certificate on a timer.
+#
+#  Run from the repository root:
+#      docker compose -f deploy/docker-compose.prod.yml up -d --build
+# =============================================================================
+
+services:
+
+  redis:
+    image: redis:7-alpine
+    container_name: heimdall-redis
+    restart: unless-stopped
+    # appendonly is what makes registered authenticators survive a restart.
+    # Without it a reboot silently unregisters every enrolled device, and the
+    # failure presents days later as a WebAuthn bug rather than as data loss.
+    command: >
+      redis-server
+      --appendonly yes
+      --appendfsync everysec
+      --save ""
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    expose:
+      - "6379"
+
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: heimdall-app
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    # No `ports:` - deliberate. See the header.
+    expose:
+      - "8080"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+      # The RP ID and the origin-bound OTP suffix both derive from this. It must
+      # match the certificate's hostname exactly, and changing it invalidates
+      # every registered authenticator.
+      FAM_STATIC_DOMAIN: ${FAM_STATIC_DOMAIN:?set FAM_STATIC_DOMAIN in .env}
+      FAM_ADMIN_API_KEY: ${FAM_ADMIN_API_KEY:?set FAM_ADMIN_API_KEY in .env}
+
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-sandbox.smtp.mailtrap.io}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-2525}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+
+      FAM_PROCESSOR_KEY_ID: ${FAM_PROCESSOR_KEY_ID:-}
+      FAM_PROCESSOR_SECRET_KEY: ${FAM_PROCESSOR_SECRET_KEY:-}
+      FAM_OTP_DELIVERY: ${FAM_OTP_DELIVERY:-EMAIL}
+
+  nginx:
+    image: nginx:alpine
+    container_name: heimdall-nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/heimdall.active.conf:/etc/nginx/conf.d/default.conf:ro
+      - certbot-conf:/etc/letsencrypt:ro
+      - certbot-www:/var/www/certbot:ro
+    # Pick up a renewed certificate without a restart, and without a cron job
+    # on the host. nginx reloads gracefully, so in-flight requests are not cut.
+    command: >
+      sh -c "while :; do sleep 12h & wait $${!}; nginx -s reload; done &
+             nginx -g 'daemon off;'"
+
+  certbot:
+    image: certbot/certbot
+    container_name: heimdall-certbot
+    restart: unless-stopped
+    volumes:
+      - certbot-conf:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    # Renewal is attempted twice a day as Let's Encrypt recommends; it is a
+    # no-op until the certificate is inside its renewal window.
+    entrypoint: >
+      sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet;
+             sleep 12h & wait $${!}; done"
+
+volumes:
+  redis-data:
+  certbot-conf:
+  certbot-www:

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d14">
+<title>Register this device</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap">
+<link rel="stylesheet" href="/css/heimdall.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128737;</text></svg>">
+</head>
+<body>
+
+<main class="shell">
+
+  <header class="brand">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5 4 6v6.2c0 4.6 3.2 8.2 8 9.3 4.8-1.1 8-4.7 8-9.3V6z"/>
+        <path d="m9 12 2.2 2.2L15.5 10"/>
+      </svg>
+    </span>
+    <span class="brand__name" data-brand>Heimdall</span>
+    <span class="brand__badge">Device setup</span>
+  </header>
+
+  <section class="card" data-step="enroll">
+    <h1 class="card__title">Register this device</h1>
+    <p class="card__sub">
+      Confirm high-value payments with your fingerprint instead of another code.
+      Your fingerprint never leaves this device.
+    </p>
+
+    <div class="order">
+      <div class="order__row">
+        <span class="order__label">Account</span>
+        <span class="order__value order__value--mono" data-user>demo-user</span>
+      </div>
+      <div class="order__row">
+        <span class="order__label">Secured to</span>
+        <span class="order__value order__value--mono" data-rpid>&mdash;</span>
+      </div>
+      <div class="order__row">
+        <span class="order__label">Status</span>
+        <span class="order__value" data-registered>checking&hellip;</span>
+      </div>
+    </div>
+
+    <p class="status" role="status" aria-live="polite" data-status></p>
+
+    <button class="btn btn--primary" type="button" data-action="register" disabled>
+      <span class="btn__label">Register fingerprint</span>
+      <span class="btn__spinner" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <section class="card card--result is-hidden" data-step="result">
+    <div class="result__icon" data-result-icon></div>
+    <h1 class="card__title" data-result-title></h1>
+    <p class="card__sub" data-result-message></p>
+    <button class="btn btn--ghost" type="button" data-action="checkout">Go to checkout</button>
+  </section>
+
+  <footer class="foot" data-foot></footer>
+
+</main>
+
+<script src="/js/enroll.js"></script>
+</body>
+</html>
