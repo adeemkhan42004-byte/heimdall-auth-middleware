@@ -148,7 +148,7 @@
         return hasPlatformAuthenticator().then(function (available) {
           if (!available) {
             setStatus(
-              'No fingerprint or face unlock is set up on this device. ' +
+              'No screen lock, fingerprint or face unlock is set up on this device. ' +
               'Add a screen lock in your device settings, then reload.', 'error');
             return;
           }
@@ -294,7 +294,7 @@
         }
         el.foot.textContent = 'Secured to ' + res.body.rpId;
         showResult(true, 'Device registered',
-          'High-value payments on this device can now be confirmed with your fingerprint.');
+          'High-value payments can now be confirmed on this device.');
       })
       .catch(function (e) {
         busy(false);
