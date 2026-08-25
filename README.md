@@ -9,6 +9,50 @@ card-not-present fraud are the same measures that drive cart abandonment.
 
 ---
 
+## Screenshots
+
+<img src="docs/screenshots/01-checkout.png" width="100%" alt="Checkout showing order, card, editable total and amount presets">
+
+The checkout. The total is editable and the presets straddle the step-up threshold, so the
+routing can be demonstrated live rather than by editing a constant and rebuilding.
+
+<img src="docs/screenshots/02-payment-confirmed.png" width="100%" alt="Payment confirmed, with the background erupting">
+
+A confirmed payment, carrying the processor's own reference. The background is a canvas
+animation that reads transaction state directly: it gathers as the code is cut, erupts on
+success, and dies when a payment is refused.
+
+<img src="docs/screenshots/03-blocked.png" width="100%" alt="Payment blocked after three incorrect codes">
+
+Three incorrect codes and the challenge is destroyed. A later correct code will not open it —
+the transaction is gone, not merely locked.
+
+<p align="center">
+  <img src="docs/screenshots/04-enrolment.png" width="330" alt="Enrolling a device's fingerprint">
+</p>
+
+Enrolment, on the device itself. The private key is generated in that phone's secure hardware
+and never leaves it; only the public key is stored. The first device may be added freely —
+every one after it requires an assertion from a device already on file.
+
+### The anti-carding shield
+
+<img src="docs/screenshots/05-shield-detection.png" width="100%" alt="Terminal output showing 93.3% and 90% detection">
+
+Both attack shapes. The second is the one that matters: forty addresses making one request
+each, so no per-address counter ever reaches two and a rate limiter sees forty unremarkable
+visitors. It is caught because all forty share a device fingerprint — visible in the feed as
+three different addresses carrying the identical device.
+
+<img src="docs/screenshots/06-risk-scores.png" width="100%" alt="Risk scores grouped by level, each within its threshold band">
+
+Stronger evidence than the detection percentage. `LOW` stops at 0.64 just under the 0.65
+line, `ELEVATED` sits entirely between the two thresholds, and `BLOCKED` starts at 0.83 above
+0.80. No event straddles a boundary — the classifier is obeying its configuration rather than
+producing a number that happens to clear a target.
+
+---
+
 ## What it does
 
 Three capabilities, and the relationship between them is the point.
